@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Mi Camino Sanabrés · Ourense → Santiago</title>
+<meta name="theme-color" content="#0f6b55"/>
+<style>
+:root{
+  --bg:#f4f0e6;--paper:#fffdf7;--ink:#21312c;--muted:#6d7973;--green:#0f6b55;
+  --green2:#174c3d;--gold:#d6a33b;--line:#ded8ca;--red:#a74e40;--shadow:0 10px 30px rgba(33,49,44,.09)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+a{color:var(--green)}
+.app{max-width:920px;margin:auto;min-height:100vh;background:var(--paper)}
+.hero{padding:30px 22px 22px;background:linear-gradient(145deg,#174c3d,#0f6b55);color:white}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;opacity:.75}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2.1rem,7vw,4.5rem);line-height:.95;margin:.35rem 0 .8rem}
+.hero p{margin:0;opacity:.9;max-width:680px}
+.progress-wrap{margin-top:20px;background:rgba(255,255,255,.14);height:8px;border-radius:99px;overflow:hidden}
+.progress{height:100%;width:0;background:#f0c66b;transition:.3s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:rgba(255,255,255,.09);padding:11px;border-radius:13px}
+.stat b{display:block;font-size:1.1rem}.stat span{font-size:.75rem;opacity:.78}
+nav{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,253,247,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav button{border:0;background:none;padding:13px 4px;color:var(--muted);font-size:.75rem;font-weight:700}
+nav button.active{color:var(--green);box-shadow:inset 0 -3px var(--green)}
+main{padding:18px}
+.section{display:none}.section.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h2,.card h3{margin:.1rem 0 .55rem}.serif{font-family:Georgia,serif}
+.stage{position:relative;overflow:hidden}
+.stage:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--green)}
+.stage-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.day{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:800}
+.km{font-family:Georgia,serif;font-size:1.55rem;color:var(--green2);white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.badge{font-size:.75rem;padding:5px 9px;border-radius:99px;background:#edf4f0;color:var(--green2)}
+.tip{border-left:3px solid var(--gold);padding-left:12px;color:#4e5b55;margin:12px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:12px;padding:10px 13px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.btn.secondary{background:white;color:var(--green)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#2d291e}
+.btn.danger{background:white;color:var(--red);border-color:#d9aaa2}
+.albergue{background:#f7f5ed;border-radius:13px;padding:12px;margin-top:10px}
+.albergue strong{display:block}.small{font-size:.82rem;color:var(--muted)}
+.timeline{border-left:2px solid #c9d8d1;margin-left:8px;padding-left:18px}
+.timeline .stop{margin:0 0 13px}.stop b{display:block}
+.route-summary{display:grid;grid-template-columns:1fr auto;gap:8px;border-bottom:1px solid var(--line);padding:10px 0}
+.route-summary:last-child{border-bottom:0}
+.nearby-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.nearby-item{padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.nearby-item b{display:block}
+textarea,input[type=text],input[type=date]{width:100%;border:1px solid #cec8ba;border-radius:12px;padding:11px;background:#fffdf9;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.mood-row{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+.mood{border:1px solid var(--line);background:white;border-radius:99px;padding:7px 10px;cursor:pointer}.mood.selected{border-color:var(--green);background:#e7f2ed}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.photo{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eee}.photo img{width:100%;height:100%;object-fit:cover}.photo button{position:absolute;right:5px;top:5px;border:0;border-radius:99px;background:rgba(0,0,0,.6);color:white;width:25px;height:25px}
+.entry{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.entry:first-child{border-top:0}
+.check{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.check input{margin-top:4px}
+.alert{background:#fff4dc;border:1px solid #ecd39b;padding:13px;border-radius:14px}
+.live{background:#e9f3ef;padding:13px;border-radius:14px;margin:12px 0}.live strong{color:var(--green)}
+.footer-note{padding:16px;color:var(--muted);font-size:.78rem;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(14,31,25,.55);z-index:99;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}.sheet{background:var(--paper);width:min(920px,100%);max-height:84vh;overflow:auto;border-radius:24px 24px 0 0;padding:19px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center}.x{border:0;background:#eee7db;width:36px;height:36px;border-radius:50%;font-size:1.2rem}
+.loading{padding:18px;text-align:center;color:var(--muted)}
+@media(min-width:700px){.nearby-grid{grid-template-columns:repeat(3,1fr)}.photo-grid{grid-template-columns:repeat(5,1fr)}nav button{font-size:.84rem}}
+@media print{
+  nav,.actions,.no-print,#nearbyModal{display:none!important}
+  body,.app{background:white}.hero{background:white!important;color:#111;padding:10px 0;border-bottom:2px solid #111}
+  .hero .progress-wrap,.hero .stats{display:none}.section{display:block!important}.card{box-shadow:none;break-inside:avoid;border-color:#bbb}
+  #section-nearby{display:none!important} textarea,input{border:0;padding:0}.photo button{display:none}
+}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mi Camino">
+
+</head>
+<body>
+<div class="app">
+<header class="hero">
+  <div class="kicker">Diario-guía personal · Camino Sanabrés</div>
+  <h1>Ourense → Santiago</h1>
+  <p>5 etapas · 18–22 agosto 2026 · Con mochila, albergues y tiempo para vivir el Camino.</p>
+  <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+  <div class="stats">
+    <div class="stat"><b id="doneKm">0 km</b><span>completados</span></div>
+    <div class="stat"><b>≈111 km</b><span>recorrido</span></div>
+    <div class="stat"><b id="stageCount">0/5</b><span>etapas</span></div>
+  </div>
+</header>
+
+<nav>
+  <button data-tab="route" class="active">Camino</button>
+  <button data-tab="nearby">Cerca</button>
+  <button data-tab="diary">Diario</button>
+  <button data-tab="credencial">Sellos</button>
+  <button data-tab="tools">Más</button>
+</nav>
+
+<main>
+<section id="section-route" class="section active">
+  <div class="card">
+    <div class="day">Tu plan</div>
+    <h2 class="serif">El Camino, sin adornos</h2>
+    <p>Ruta pensada para caminarla tú: mochila a la espalda, albergues de peregrinos cuando existen y una única excepción práctica en Dozón, donde el antiguo albergue público cerró.</p>
+    <div class="route-summary"><span>18 ago · Ourense → Cea</span><b>22,9 km</b></div>
+    <div class="route-summary"><span>19 ago · Cea → Oseira → Dozón</span><b>≈18,8 km</b></div>
+    <div class="route-summary"><span>20 ago · Dozón → Silleda</span><b>28,0 km</b></div>
+    <div class="route-summary"><span>21 ago · Silleda → Outeiro</span><b>24,4 km</b></div>
+    <div class="route-summary"><span>22 ago · Outeiro → Santiago</span><b>16,7 km</b></div>
+  </div>
+
+  <article class="card stage" data-km="22.9" data-stage="1">
+    <div class="stage-head"><div><div class="day">Etapa 1 · martes 18</div><h2 class="serif">Ourense → Cea</h2></div><div class="km">22,9 km</div></div>
+    <div class="badges"><span class="badge">Dificultad media</span><span class="badge">≈ 5 h andando</span><span class="badge">Salida: Ponte Vella</span></div>
+    <p>La primera parte manda: salida de Ourense con subida. No quemes piernas. Desde Tamallancos el día se vuelve más rural y entra poco a poco el Camino.</p>
+    <div class="timeline">
+      <div class="stop"><b>Ourense · km 0</b><span class="small">Ponte Vella. Sella antes de salir.</span></div>
+      <div class="stop"><b>Tamallancos · km 12,7</b><span class="small">Buen punto para agua, café y segundo sello.</span></div>
+      <div class="stop"><b>Cea · km 22,9</b><span class="small">Pan de Cea y tarde tranquila.</span></div>
+    </div>
+    <div class="albergue"><strong>★ Albergue de peregrinos de Cea · Casa das Netas</strong><span class="small">Xunta · 42 plazas · 10 € · exclusivo peregrinos · no reserva · Rúa Santo Cristo, 5. Casa tradicional de piedra.</span></div>
+    <div class="tip"><b>Mi elección:</b> dormir aquí aunque sea más básico. Es el albergue natural de la etapa.</div>
+    <div class="actions">
+      <a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+de+peregrinos+de+Cea">Mapa albergue</a>
+      <button class="btn" onclick="completeStage(1)">Marcar hecha</button>
+    </div>
+  </article>
+
+  <article class="card stage" data-km="18.8" data-stage="2">
+    <div class="stage-head"><div><div class="day">Etapa 2 · miércoles 19</div><h2 class="serif">Cea → Oseira → Dozón</h2></div><div class="km">≈18,8 km</div></div>
+    <div class="badges"><span class="badge">Variante Oseira</span><span class="badge">Montañosa y rural</span><span class="badge">La más especial</span></div>
+    <p>La vía directa Cea–Dozón ronda 14,5–15 km. La variante de Oseira añade unos 4,3 km. Para este viaje, compensa claramente.</p>
+    <div class="timeline">
+      <div class="stop"><b>Cea · km 0</b><span class="small">Toma la variante indicada hacia Oseira.</span></div>
+      <div class="stop"><b>Monasterio de Oseira · ≈ km 10</b><span class="small">Cisterciense. Para, sella y entra si el horario lo permite.</span></div>
+      <div class="stop"><b>O Castro de Dozón · ≈ km 18,8</b><span class="small">Final pequeño; no llegues sin tener claro dónde duermes.</span></div>
+    </div>
+    <div class="albergue"><strong>★ Casa Bubela · O Castro de Dozón</strong><span class="small">Alojamiento sencillo orientado al peregrino. Dormitorio compartido disponible; desayuno incluido y cena por encargo según información publicada.</span></div>
+    <div class="albergue"><strong>♥ Idea alternativa de Camino: dormir en Oseira</strong><span class="small">Albergue del monasterio · 42 plazas · 10 € · no reserva · exclusivo peregrinos. Es posiblemente la noche más singular del tramo, pero obligaría a redistribuir etapas.</span></div>
+    <div class="tip"><b>No me saltaría Oseira.</b> Aunque no duermas allí, es el lugar con más carácter jacobeo de la jornada.</div>
+    <div class="actions">
+      <a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Monasterio+de+Oseira">Mapa Oseira</a>
+      <a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Casa+Bubela+Dozon">Casa Bubela</a>
+      <button class="btn" onclick="completeStage(2)">Marcar hecha</button>
+    </div>
+  </article>
+
+  <article class="card stage" data-km="28" data-stage="3">
+    <div class="stage-head"><div><div class="day">Etapa 3 · jueves 20</div><h2 class="serif">Dozón → Silleda</h2></div><div class="km">28,0 km</div></div>
+    <div class="badges"><span class="badge">La más larga</span><span class="badge">≈ 7 h</span><span class="badge">+433 / −684 m</span></div>
+    <p>Muchos núcleos pequeños, desniveles continuos pero moderados. Pasas por A Laxe, donde confluyen la Vía de la Plata/Sanabrés y el Camino de Invierno.</p>
+    <div class="timeline">
+      <div class="stop"><b>Puxallos · km 6</b></div>
+      <div class="stop"><b>A Laxe · ≈ km 18,5</b><span class="small">Albergue público: plan B si el cuerpo pide acabar antes.</span></div>
+      <div class="stop"><b>Puente de Taboada</b><span class="small">Uno de los tramos bonitos antes de Silleda.</span></div>
+      <div class="stop"><b>Silleda · km 28</b></div>
+    </div>
+    <div class="albergue"><strong>★ Albergue Santa Olaia</strong><span class="small">15 € publicado · 70 plazas · dormitorios pequeños de 3, 4 y 8 · cocina · lavadora/secadora · admite reserva. Valoraciones destacan acogida cordial; edificio antiguo.</span></div>
+    <div class="tip"><b>Plan B muy Camino:</b> si la etapa se te hace larga, quédate en el albergue de peregrinos de A Laxe. No hay premio por sufrir 10 km de más.</div>
+    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+Santa+Olaia+Silleda">Mapa albergue</a><button class="btn" onclick="completeStage(3)">Marcar hecha</button></div>
+  </article>
+
+  <article class="card stage" data-km="24.4" data-stage="4">
+    <div class="stage-head"><div><div class="day">Etapa 4 · viernes 21</div><h2 class="serif">Silleda → Outeiro</h2></div><div class="km">24,4 km</div></div>
+    <div class="badges"><span class="badge">Media</span><span class="badge">A Bandeira</span><span class="badge">Ponte Ulla</span></div>
+    <p>Buen día de transición hacia Santiago. En Ponte Ulla compra cena y algo de desayuno: Outeiro es pequeño y el albergue está aislado.</p>
+    <div class="timeline">
+      <div class="stop"><b>A Bandeira · km 7,4</b><span class="small">Servicios.</span></div>
+      <div class="stop"><b>Ponte Ulla · ≈ km 20</b><span class="small">Último punto práctico para comprar provisiones.</span></div>
+      <div class="stop"><b>Outeiro · km 24,4</b></div>
+    </div>
+    <div class="albergue"><strong>★ Albergue de peregrinos de Outeiro</strong><span class="small">Xunta · 32 plazas · 10 € · a pie de Camino · 2 dormitorios de 16 · cocina sin utensilios · entorno tranquilo y aislado.</span></div>
+    <div class="tip"><b>Esta noche tiene sentido.</b> Compra en Ponte Ulla, súbelo tú en la mochila y cena con quien coincida en el albergue.</div>
+    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+de+peregrinos+de+Outeiro+Vedra">Mapa albergue</a><button class="btn" onclick="completeStage(4)">Marcar hecha</button></div>
+  </article>
+
+  <article class="card stage" data-km="16.7" data-stage="5">
+    <div class="stage-head"><div><div class="day">Etapa 5 · sábado 22</div><h2 class="serif">Outeiro → Santiago</h2></div><div class="km">16,7 km</div></div>
+    <div class="badges"><span class="badge">Fácil</span><span class="badge">≈ 4 h</span><span class="badge">Última etapa</span></div>
+    <p>Primero bosque, después entorno rural y, finalmente, entrada urbana por Angrois. No la conviertas en una carrera: es una etapa para llegar.</p>
+    <div class="timeline">
+      <div class="stop"><b>Lestedo · km 3,1</b><span class="small">Café temprano disponible en la zona. Desvío opcional al Pico Sacro: +3,6 km aprox. ida/vuelta y desnivel; yo no lo haría el último día salvo que te sobren piernas y tiempo.</span></div>
+      <div class="stop"><b>Angrois</b><span class="small">Ya se siente Santiago.</span></div>
+      <div class="stop"><b>Praza do Obradoiro · km 16,7</b></div>
+    </div>
+    <div class="albergue"><strong>Después de llegar</strong><span class="small">Catedral → abrazo/llegada → Oficina del Peregrino, Rúa Carretas 33. Horario oficial publicado: 09:00–19:00.</span></div>
+    <div class="actions"><a class="btn gold" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Praza+do+Obradoiro+Santiago+de+Compostela">Obradoiro</a><button class="btn" onclick="completeStage(5)">Marcar hecha</button></div>
+  </article>
+</section>
+
+<section id="section-nearby" class="section">
+  <div class="card">
+    <div class="day">GPS + OpenStreetMap</div>
+    <h2 class="serif">¿Qué tengo alrededor?</h2>
+    <p>Usa tu ubicación para buscar servicios útiles a pie: bares, restaurantes, supermercados, farmacias, fuentes y alojamientos. No necesita cuenta ni clave API.</p>
+    <div class="actions"><button class="btn" onclick="findNearby()">Usar mi ubicación</button><button class="btn secondary" onclick="openMapsAround()">Abrir mapa cerca de mí</button></div>
+    <div id="locationStatus" class="live"><strong>Ubicación:</strong> todavía no solicitada.</div>
+    <div id="nearbyResults" class="nearby-grid"></div>
+  </div>
+  <div class="card">
+    <h3>Preguntarme desde el Camino</h3>
+    <p class="small">Esta versión no mete una clave de OpenAI dentro del HTML —sería inseguro—. El botón crea un mensaje con tu ubicación y el contexto del Camino para que lo pegues en ChatGPT.</p>
+    <textarea id="aiQuestion" placeholder="Ej.: llevo 18 km, tengo hambre y quiero algo sencillo sin desviarme mucho..."></textarea>
+    <div class="actions"><button class="btn" onclick="makeAIPrompt()">Preparar consulta con mi ubicación</button></div>
+  </div>
+</section>
+
+<section id="section-diary" class="section">
+  <div class="card">
+    <div class="day">Una entrada cada día</div>
+    <h2 class="serif">Diario del Camino</h2>
+    <label class="small">Fecha</label><input type="date" id="entryDate" value="2026-08-18"/>
+    <label class="small" style="display:block;margin-top:10px">Lugar / etapa</label><input type="text" id="entryPlace" placeholder="Cea, Oseira, Silleda..."/>
+    <div class="mood-row" id="moods">
+      <button class="mood" data-mood="Ligero">Ligero</button><button class="mood" data-mood="Bien">Bien</button>
+      <button class="mood" data-mood="Cansado">Cansado</button><button class="mood" data-mood="Duro">Duro</button><button class="mood" data-mood="Memorable">Memorable</button>
+    </div>
+    <textarea id="entryText" placeholder="Qué ha pasado hoy, quién has conocido, qué te ha sorprendido, qué no quieres olvidar..."></textarea>
+    <div class="actions">
+      <label class="btn secondary" for="photoInput">Añadir fotos</label><input id="photoInput" class="no-print" type="file" accept="image/*" multiple style="display:none"/>
+      <button class="btn" onclick="saveEntry()">Guardar entrada</button>
+    </div>
+    <div id="pendingPhotos" class="photo-grid"></div>
+  </div>
+  <div class="card">
+    <h3 class="serif">Mis páginas</h3>
+    <div id="entries"></div>
+  </div>
+</section>
+
+<section id="section-credencial" class="section">
+  <div class="card">
+    <div class="day">Compostela</div>
+    <h2 class="serif">Control de sellos</h2>
+    <div class="alert">La Oficina del Peregrino indica que en los últimos 100 km a pie es importante llevar <b>al menos 2 sellos por día</b>. La credencial oficial también es necesaria para determinados albergues de peregrinos.</div>
+    <div id="stampDays"></div>
+  </div>
+</section>
+
+<section id="section-tools" class="section">
+  <div class="card">
+    <h2 class="serif">Ourense · antes de salir</h2>
+    <p><b>Plan sin prisas:</b> As Burgas → casco histórico → Catedral → Praza do Ferro / Os Viños → Ponte Vella para reconocer la salida del martes. Con calor fuerte, deja el paseo largo para última hora.</p>
+    <div class="nearby-grid">
+      <div class="nearby-item"><b>As Burgas</b><span class="small">El símbolo termal de la ciudad.</span></div>
+      <div class="nearby-item"><b>Catedral</b><span class="small">San Martiño. Entra si coincide con horario.</span></div>
+      <div class="nearby-item"><b>Os Viños</b><span class="small">Tapeo por el casco antiguo.</span></div>
+      <div class="nearby-item"><b>Ponte Vella</b><span class="small">Tu punto de salida del Camino.</span></div>
+    </div>
+    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/dir/As+Burgas,+Ourense/Catedral+de+Ourense/Praza+do+Ferro,+Ourense/Ponte+Vella,+Ourense">Ruta a pie</a></div>
+  </div>
+
+  <div class="card">
+    <h3 class="serif">Checklist de peregrino</h3>
+    <label class="check"><input type="checkbox" data-check="credencial"> Credencial + DNI</label>
+    <label class="check"><input type="checkbox" data-check="agua"> Agua suficiente para la etapa</label>
+    <label class="check"><input type="checkbox" data-check="proteccion"> Gorra / protector solar</label>
+    <label class="check"><input type="checkbox" data-check="pies"> Vaselina / Compeed / mini botiquín</label>
+    <label class="check"><input type="checkbox" data-check="cargador"> Móvil + cable + batería</label>
+    <label class="check"><input type="checkbox" data-check="saco"> Saco sábana / toalla ligera</label>
+    <label class="check"><input type="checkbox" data-check="ropa"> Ropa mínima + chanclas</label>
+  </div>
+
+  <div class="card">
+    <h3 class="serif">Guardar, compartir e imprimir</h3>
+    <p class="small">El diario se guarda en este navegador. Haz una copia de seguridad si vas a depender de él.</p>
+    <div class="actions">
+      <button class="btn" onclick="window.print()">Imprimir / guardar PDF</button>
+      <button class="btn secondary" onclick="exportBackup()">Exportar copia</button>
+      <label class="btn secondary" for="importFile">Importar copia</label><input id="importFile" type="file" accept=".json" style="display:none"/>
+      <button class="btn secondary" onclick="shareDiary()">Compartir resumen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="serif">Fuentes de la guía</h3>
+    <p class="small">Distancias y trazado: Camino de Santiago en Galicia (Xunta) y Gronze. Datos de albergues: Gronze y webs de los alojamientos. Requisitos de la Compostela: Oficina de Acogida al Peregrino. Revisa horarios y disponibilidad el mismo día: pueden cambiar.</p>
+  </div>
+</section>
+</main>
+<div class="footer-note">Mi Camino Sanabrés · Los datos del diario permanecen en tu dispositivo salvo que tú los exportes o compartas.</div>
+</div>
+
+<div class="modal" id="nearbyModal"><div class="sheet"><div class="sheet-head"><h3>Cerca de ti</h3><button class="x" onclick="closeModal()">×</button></div><div id="modalContent"></div></div></div>
+
+<script>
+const STAGES=[
+ {id:1,date:'2026-08-18',name:'Ourense → Cea',km:22.9},
+ {id:2,date:'2026-08-19',name:'Cea → Oseira → Dozón',km:18.8},
+ {id:3,date:'2026-08-20',name:'Dozón → Silleda',km:28.0},
+ {id:4,date:'2026-08-21',name:'Silleda → Outeiro',km:24.4},
+ {id:5,date:'2026-08-22',name:'Outeiro → Santiago',km:16.7}
+];
+let state=JSON.parse(localStorage.getItem('caminoState')||'{"completed":[],"entries":[],"stamps":{},"checks":{}}');
+let currentMood='', pendingPhotos=[], lastPos=null;
+function persist(){localStorage.setItem('caminoState',JSON.stringify(state));renderAll()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById('section-'+b.dataset.tab).classList.add('active')});
+function completeStage(id){const i=state.completed.indexOf(id); i>=0?state.completed.splice(i,1):state.completed.push(id);persist()}
+function renderProgress(){let km=STAGES.filter(s=>state.completed.includes(s.id)).reduce((a,b)=>a+b.km,0);document.getElementById('doneKm').textContent=km.toFixed(1)+' km';document.getElementById('stageCount').textContent=state.completed.length+'/5';document.getElementById('progress').style.width=(state.completed.length/5*100)+'%';document.querySelectorAll('.stage').forEach(el=>{const id=+el.dataset.stage;const btn=el.querySelector('button[onclick^="completeStage"]');if(btn)btn.textContent=state.completed.includes(id)?'✓ Etapa hecha':'Marcar hecha'})}
+document.querySelectorAll('.mood').forEach(b=>b.onclick=()=>{currentMood=b.dataset.mood;document.querySelectorAll('.mood').forEach(x=>x.classList.toggle('selected',x===b))});
+document.getElementById('photoInput').addEventListener('change',async e=>{for(const f of e.target.files){if(pendingPhotos.length>=8)break;pendingPhotos.push(await compressImage(f,1280,.76))}renderPending();e.target.value=''});
+function compressImage(file,max,q){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{let w=im.width,h=im.height;if(Math.max(w,h)>max){const s=max/Math.max(w,h);w*=s;h*=s}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',q))};im.src=r.result};r.readAsDataURL(file)})}
+function renderPending(){document.getElementById('pendingPhotos').innerHTML=pendingPhotos.map((p,i)=>`<div class="photo"><img src="${p}"><button onclick="pendingPhotos.splice(${i},1);renderPending()">×</button></div>`).join('')}
+function saveEntry(){const text=document.getElementById('entryText').value.trim(),place=document.getElementById('entryPlace').value.trim(),date=document.getElementById('entryDate').value;if(!text&&!place&&!pendingPhotos.length)return alert('Escribe algo o añade una foto.');state.entries.unshift({id:Date.now(),date,place,mood:currentMood,text,photos:[...pendingPhotos]});pendingPhotos=[];document.getElementById('entryText').value='';document.getElementById('entryPlace').value='';currentMood='';document.querySelectorAll('.mood').forEach(x=>x.classList.remove('selected'));renderPending();persist()}
+function deleteEntry(id){if(confirm('¿Borrar esta entrada?')){state.entries=state.entries.filter(e=>e.id!==id);persist()}}
+function renderEntries(){const box=document.getElementById('entries');if(!state.entries.length){box.innerHTML='<p class="small">Todavía no hay entradas. La primera aparecerá aquí.</p>';return}box.innerHTML=state.entries.map(e=>`<article class="entry"><div class="day">${e.date||''} ${e.mood?'· '+e.mood:''}</div><h3>${escapeHtml(e.place||'Diario')}</h3><p>${escapeHtml(e.text||'').replace(/\n/g,'<br>')}</p>${e.photos?.length?`<div class="photo-grid">${e.photos.map(p=>`<div class="photo"><img src="${p}"></div>`).join('')}</div>`:''}<div class="actions no-print"><button class="btn danger" onclick="deleteEntry(${e.id})">Borrar</button></div></article>`).join('')}
+function renderStamps(){const box=document.getElementById('stampDays');box.innerHTML=STAGES.map(s=>{const n=state.stamps[s.id]||0;return `<div class="route-summary"><div><b>${s.date.split('-').reverse().slice(0,2).join('/')} · ${s.name}</b><div class="small">${n>=2?'✓ mínimo cubierto':'Objetivo: 2 sellos'}</div></div><div class="actions" style="margin:0"><button class="btn secondary" onclick="stamp(${s.id},-1)">−</button><b style="padding:10px">${n}</b><button class="btn" onclick="stamp(${s.id},1)">+</button></div></div>`}).join('')}
+function stamp(id,d){state.stamps[id]=Math.max(0,(state.stamps[id]||0)+d);persist()}
+document.querySelectorAll('[data-check]').forEach(c=>{c.checked=!!state.checks[c.dataset.check];c.onchange=()=>{state.checks[c.dataset.check]=c.checked;localStorage.setItem('caminoState',JSON.stringify(state))}})
+function escapeHtml(s){return (s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function renderAll(){renderProgress();renderEntries();renderStamps()}
+function getLocation(){return new Promise((res,rej)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{lastPos={lat:p.coords.latitude,lon:p.coords.longitude};res(lastPos)},rej,{enableHighAccuracy:true,timeout:12000,maximumAge:120000}):rej(new Error('Geolocalización no disponible')))}
+async function findNearby(){
+ const out=document.getElementById('nearbyResults'),st=document.getElementById('locationStatus');out.innerHTML='<div class="loading">Buscando alrededor…</div>';
+ try{const p=await getLocation();st.innerHTML=`<strong>Ubicación:</strong> ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}`;
+ const q=`[out:json][timeout:15];(nwr(around:1200,${p.lat},${p.lon})["amenity"~"restaurant|cafe|bar|pharmacy|drinking_water"];nwr(around:1200,${p.lat},${p.lon})["shop"~"supermarket|convenience|bakery"];nwr(around:1200,${p.lat},${p.lon})["tourism"~"hostel|alpine_hut"];);out center tags 35;`;
+ const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:q});if(!r.ok)throw new Error('Servicio de mapa ocupado');
+ const data=await r.json();const items=data.elements.map(x=>{const lat=x.lat||x.center?.lat,lon=x.lon||x.center?.lon,t=x.tags||{},name=t.name||labelType(t);return {name,type:labelType(t),lat,lon,dist:haversine(p.lat,p.lon,lat,lon)}}).filter(x=>x.lat&&x.lon).sort((a,b)=>a.dist-b.dist).slice(0,18);
+ out.innerHTML=items.length?items.map(x=>`<div class="nearby-item"><b>${escapeHtml(x.name)}</b><span class="small">${x.type} · ${Math.round(x.dist)} m</span><div><a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}&travelmode=walking">Ir andando</a></div></div>`).join(''):'<p>No encuentro servicios etiquetados en 1,2 km.</p>';
+ }catch(e){out.innerHTML=`<p>No he podido obtener la ubicación o los datos del mapa: ${escapeHtml(e.message)}.</p>`}
+}
+function labelType(t){if(t.amenity==='drinking_water')return 'Fuente';if(t.amenity==='pharmacy')return 'Farmacia';if(t.amenity==='restaurant')return 'Restaurante';if(t.amenity==='cafe')return 'Café';if(t.amenity==='bar')return 'Bar';if(t.shop==='supermarket')return 'Supermercado';if(t.shop==='convenience')return 'Tienda';if(t.shop==='bakery')return 'Panadería';if(t.tourism==='hostel')return 'Albergue';return 'Servicio'}
+function haversine(a,b,c,d){const R=6371000,to=x=>x*Math.PI/180,da=to(c-a),db=to(d-b);const x=Math.sin(da/2)**2+Math.cos(to(a))*Math.cos(to(c))*Math.sin(db/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+async function openMapsAround(){try{const p=lastPos||await getLocation();window.open(`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`,'_blank')}catch(e){alert('Necesito permiso de ubicación.')}}
+async function makeAIPrompt(){try{const p=lastPos||await getLocation();const q=document.getElementById('aiQuestion').value.trim();const prompt=`Estoy haciendo a pie el Camino Sanabrés Ourense–Santiago, con mochila y durmiendo en albergues. Estoy en GPS ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}. ${q||'Dime qué tengo cerca que merezca la pena para un peregrino: dónde comer sencillo, beber agua, comprar provisiones o ver algo interesante sin desviarme demasiado.'} Prioriza opciones cercanas y comprueba que estén abiertas si puedes.`;await navigator.clipboard.writeText(prompt);alert('Consulta copiada. Abre ChatGPT y pégala; ya incluye tu ubicación y contexto.')}catch(e){alert('No he podido preparar la consulta: '+e.message)}}
+function exportBackup(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-camino-sanabres-backup.json';a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('importFile').onchange=e=>{const r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);persist();alert('Copia importada.')}catch{alert('El archivo no es una copia válida.')}};if(e.target.files[0])r.readAsText(e.target.files[0])}
+async function shareDiary(){const text=`Mi Camino Sanabrés · Ourense → Santiago\nEtapas completadas: ${state.completed.length}/5\nDiario: ${state.entries.length} entradas.`;if(navigator.share){try{await navigator.share({title:'Mi Camino Sanabrés',text})}catch{}}else{await navigator.clipboard.writeText(text);alert('Resumen copiado.')}}
+function closeModal(){document.getElementById('nearbyModal').classList.remove('open')}
+renderAll();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+  });
+}
+</script>
+
+</body>
+</html>
