@@ -1,11 +1,11 @@
 {
   "name": "Mi Camino Sanabrés",
   "short_name": "Mi Camino",
-  "description": "Guía y diario personal del Camino Sanabrés de Ourense a Santiago.",
+  "description": "Guía, GPS, orientación y diario personal del Camino Sanabrés de Ourense a Santiago.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fffdf7",
+  "background_color": "#fffdf8",
   "theme_color": "#0f6b55",
   "orientation": "portrait-primary",
   "icons": [

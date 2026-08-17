@@ -5,114 +5,215 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Mi Camino Sanabrés · Ourense → Santiago</title>
 <meta name="theme-color" content="#0f6b55"/>
-<style>
-:root{
-  --bg:#f4f0e6;--paper:#fffdf7;--ink:#21312c;--muted:#6d7973;--green:#0f6b55;
-  --green2:#174c3d;--gold:#d6a33b;--line:#ded8ca;--red:#a74e40;--shadow:0 10px 30px rgba(33,49,44,.09)
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,textarea,select{font:inherit}
-a{color:var(--green)}
-.app{max-width:920px;margin:auto;min-height:100vh;background:var(--paper)}
-.hero{padding:30px 22px 22px;background:linear-gradient(145deg,#174c3d,#0f6b55);color:white}
-.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;opacity:.75}
-.hero h1{font-family:Georgia,serif;font-size:clamp(2.1rem,7vw,4.5rem);line-height:.95;margin:.35rem 0 .8rem}
-.hero p{margin:0;opacity:.9;max-width:680px}
-.progress-wrap{margin-top:20px;background:rgba(255,255,255,.14);height:8px;border-radius:99px;overflow:hidden}
-.progress{height:100%;width:0;background:#f0c66b;transition:.3s}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.stat{background:rgba(255,255,255,.09);padding:11px;border-radius:13px}
-.stat b{display:block;font-size:1.1rem}.stat span{font-size:.75rem;opacity:.78}
-nav{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,253,247,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav button{border:0;background:none;padding:13px 4px;color:var(--muted);font-size:.75rem;font-weight:700}
-nav button.active{color:var(--green);box-shadow:inset 0 -3px var(--green)}
-main{padding:18px}
-.section{display:none}.section.active{display:block}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow)}
-.card h2,.card h3{margin:.1rem 0 .55rem}.serif{font-family:Georgia,serif}
-.stage{position:relative;overflow:hidden}
-.stage:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--green)}
-.stage-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.day{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:800}
-.km{font-family:Georgia,serif;font-size:1.55rem;color:var(--green2);white-space:nowrap}
-.badges{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
-.badge{font-size:.75rem;padding:5px 9px;border-radius:99px;background:#edf4f0;color:var(--green2)}
-.tip{border-left:3px solid var(--gold);padding-left:12px;color:#4e5b55;margin:12px 0}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.btn{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:12px;padding:10px 13px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
-.btn.secondary{background:white;color:var(--green)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#2d291e}
-.btn.danger{background:white;color:var(--red);border-color:#d9aaa2}
-.albergue{background:#f7f5ed;border-radius:13px;padding:12px;margin-top:10px}
-.albergue strong{display:block}.small{font-size:.82rem;color:var(--muted)}
-.timeline{border-left:2px solid #c9d8d1;margin-left:8px;padding-left:18px}
-.timeline .stop{margin:0 0 13px}.stop b{display:block}
-.route-summary{display:grid;grid-template-columns:1fr auto;gap:8px;border-bottom:1px solid var(--line);padding:10px 0}
-.route-summary:last-child{border-bottom:0}
-.nearby-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.nearby-item{padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.nearby-item b{display:block}
-textarea,input[type=text],input[type=date]{width:100%;border:1px solid #cec8ba;border-radius:12px;padding:11px;background:#fffdf9;color:var(--ink)}
-textarea{min-height:130px;resize:vertical}
-.mood-row{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
-.mood{border:1px solid var(--line);background:white;border-radius:99px;padding:7px 10px;cursor:pointer}.mood.selected{border-color:var(--green);background:#e7f2ed}
-.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
-.photo{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eee}.photo img{width:100%;height:100%;object-fit:cover}.photo button{position:absolute;right:5px;top:5px;border:0;border-radius:99px;background:rgba(0,0,0,.6);color:white;width:25px;height:25px}
-.entry{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.entry:first-child{border-top:0}
-.check{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.check input{margin-top:4px}
-.alert{background:#fff4dc;border:1px solid #ecd39b;padding:13px;border-radius:14px}
-.live{background:#e9f3ef;padding:13px;border-radius:14px;margin:12px 0}.live strong{color:var(--green)}
-.footer-note{padding:16px;color:var(--muted);font-size:.78rem;text-align:center}
-.modal{position:fixed;inset:0;background:rgba(14,31,25,.55);z-index:99;display:none;align-items:flex-end;justify-content:center}
-.modal.open{display:flex}.sheet{background:var(--paper);width:min(920px,100%);max-height:84vh;overflow:auto;border-radius:24px 24px 0 0;padding:19px}
-.sheet-head{display:flex;justify-content:space-between;align-items:center}.x{border:0;background:#eee7db;width:36px;height:36px;border-radius:50%;font-size:1.2rem}
-.loading{padding:18px;text-align:center;color:var(--muted)}
-@media(min-width:700px){.nearby-grid{grid-template-columns:repeat(3,1fr)}.photo-grid{grid-template-columns:repeat(5,1fr)}nav button{font-size:.84rem}}
-@media print{
-  nav,.actions,.no-print,#nearbyModal{display:none!important}
-  body,.app{background:white}.hero{background:white!important;color:#111;padding:10px 0;border-bottom:2px solid #111}
-  .hero .progress-wrap,.hero .stats{display:none}.section{display:block!important}.card{box-shadow:none;break-inside:avoid;border-color:#bbb}
-  #section-nearby{display:none!important} textarea,input{border:0;padding:0}.photo button{display:none}
-}
-</style>
-
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mi Camino">
+<style>
+:root{
+  --bg:#f1eee5;--paper:#fffdf8;--ink:#1e2d28;--muted:#6e7974;--green:#0f6b55;
+  --green2:#164c3c;--gold:#d5a23a;--line:#ded8cb;--red:#a64940;--shadow:0 10px 28px rgba(24,47,38,.09)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:var(--green)}
+.app{max-width:980px;margin:auto;min-height:100vh;background:var(--paper)}
+.hero{padding:26px 20px 20px;background:linear-gradient(145deg,#184d3d,#0f6b55);color:white}
+.kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;opacity:.75}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,4.3rem);line-height:.96;margin:.35rem 0 .7rem}
+.hero p{margin:0;opacity:.9;max-width:700px}
+.progress-wrap{margin-top:18px;background:rgba(255,255,255,.15);height:8px;border-radius:99px;overflow:hidden}
+.progress{height:100%;width:0;background:#f0c66b;transition:.3s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+.stat{background:rgba(255,255,255,.09);padding:10px;border-radius:13px;min-width:0}
+.stat b{display:block;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{font-size:.7rem;opacity:.78}
+nav{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(255,253,248,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav button{border:0;background:none;padding:12px 3px;color:var(--muted);font-size:.69rem;font-weight:750}
+nav button.active{color:var(--green);box-shadow:inset 0 -3px var(--green)}
+main{padding:16px}
+.section{display:none}.section.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:var(--shadow)}
+.card h2,.card h3{margin:.1rem 0 .55rem}.serif{font-family:Georgia,serif}
+.day{font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:850}
+.today{border:2px solid var(--green);background:linear-gradient(180deg,#fff,#f5fbf8)}
+.stage{position:relative;overflow:hidden}
+.stage:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--green)}
+.stage-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.km{font-family:Georgia,serif;font-size:1.5rem;color:var(--green2);white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.badge{font-size:.73rem;padding:5px 9px;border-radius:99px;background:#edf4f0;color:var(--green2)}
+.tip{border-left:3px solid var(--gold);padding-left:12px;color:#4e5b55;margin:12px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:12px;padding:10px 13px;font-weight:780;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.btn.secondary{background:white;color:var(--green)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#292419}
+.btn.danger{background:white;color:var(--red);border-color:#d9aaa2}
+.btn.full{width:100%;justify-content:center}
+.albergue{background:#f7f5ed;border-radius:13px;padding:12px;margin-top:10px}
+.albergue strong{display:block}.small{font-size:.81rem;color:var(--muted)}
+.timeline{border-left:2px solid #c9d8d1;margin-left:8px;padding-left:18px}
+.timeline .stop{margin:0 0 12px}.stop b{display:block}
+.route-summary{display:grid;grid-template-columns:1fr auto;gap:8px;border-bottom:1px solid var(--line);padding:10px 0}
+.route-summary:last-child{border-bottom:0}
+.nearby-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.nearby-item{padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.nearby-item b{display:block}
+textarea,input[type=text],input[type=date],input[type=number],select{width:100%;border:1px solid #cec8ba;border-radius:12px;padding:11px;background:#fffdf9;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.mood-row{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+.mood{border:1px solid var(--line);background:white;border-radius:99px;padding:7px 10px}.mood.selected{border-color:var(--green);background:#e7f2ed}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.photo{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eee}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo button{position:absolute;right:5px;top:5px;border:0;border-radius:99px;background:rgba(0,0,0,.6);color:white;width:25px;height:25px}
+.photo .star{left:5px;right:auto;background:rgba(0,0,0,.58)}
+.photo .star.on{background:#d5a23a;color:#1f1a10}
+.entry{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.entry:first-child{border-top:0}
+.check{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.check input{margin-top:4px}
+.alert{background:#fff4dc;border:1px solid #ecd39b;padding:13px;border-radius:14px}
+.live{background:#e9f3ef;padding:13px;border-radius:14px;margin:12px 0}
+.live strong{color:var(--green)}
+.track-panel{background:linear-gradient(145deg,#143f33,#0f6b55);color:#fff;border-radius:18px;padding:16px}
+.track-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.track-stat{background:rgba(255,255,255,.1);border-radius:12px;padding:10px}
+.track-stat b{display:block;font-size:1.18rem}
+.track-stat span{font-size:.7rem;opacity:.75}
+.navbox{background:#f3f7f5;border:1px solid #cfe0d8;border-radius:16px;padding:14px}
+.navgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}
+.navmetric{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px}
+.navmetric b{display:block;font-size:1.25rem;color:var(--green2)}
+.navmetric span{font-size:.72rem;color:var(--muted)}
+.route-bar{height:10px;background:#e3e7e3;border-radius:99px;overflow:hidden;margin:10px 0}
+.route-bar>div{height:100%;background:var(--green);width:0;transition:.25s}
+.battery{display:flex;align-items:center;gap:8px;margin-top:10px}
+.batterybar{flex:1;height:9px;background:#e5e3dc;border-radius:99px;overflow:hidden}
+.batterybar>div{height:100%;background:var(--green)}
+.poi-list{margin:8px 0 0;padding:0;list-style:none}
+.poi-list li{padding:8px 0;border-bottom:1px solid var(--line)}
+.poi-list li:last-child{border-bottom:0}
+.warning{background:#fff0eb;border:1px solid #efc1b5;color:#78382f;padding:12px;border-radius:13px}
 
+.weather-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.weather-item{background:#f5f2e9;border-radius:12px;padding:10px}
+.weather-item b{display:block}
+.person{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.person:last-child{border-bottom:0}
+.avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#eee}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+.chip{border:1px solid var(--line);background:#fff;padding:8px 10px;border-radius:999px}
+.chip.active{background:var(--green);color:white;border-color:var(--green)}
+.hero-today{margin-top:14px;padding:13px;border-radius:16px;background:rgba(255,255,255,.09)}
+.hero-today b{display:block;font-size:1.05rem}
+.hero-today span{font-size:.78rem;opacity:.82}
+.footer-note{padding:16px;color:var(--muted);font-size:.77rem;text-align:center}
+hr.sep{border:0;border-top:1px solid var(--line);margin:15px 0}
+@media(min-width:700px){.nearby-grid{grid-template-columns:repeat(3,1fr)}.photo-grid{grid-template-columns:repeat(5,1fr)}nav button{font-size:.82rem}}
+@media print{
+  nav,.actions,.no-print,#section-nearby,#section-tools .no-print{display:none!important}
+  body,.app{background:white}.hero{background:white!important;color:#111;padding:10px 0;border-bottom:2px solid #111}
+  .hero .progress-wrap,.hero .stats,.hero-today{display:none}.section{display:block!important}.card{box-shadow:none;break-inside:avoid;border-color:#bbb}
+  textarea,input,select{border:0;padding:0}.photo button{display:none}.track-panel{background:white;color:#111;border:1px solid #bbb}
+}
+</style>
 </head>
 <body>
 <div class="app">
 <header class="hero">
-  <div class="kicker">Diario-guía personal · Camino Sanabrés</div>
+  <div class="kicker">Guía + diario personal · Camino Sanabrés</div>
   <h1>Ourense → Santiago</h1>
-  <p>5 etapas · 18–22 agosto 2026 · Con mochila, albergues y tiempo para vivir el Camino.</p>
+  <p>5 etapas · 18–22 agosto 2026 · Con mochila, albergues y el Camino tal cual.</p>
+  <div id="todayHero" class="hero-today"></div>
   <div class="progress-wrap"><div id="progress" class="progress"></div></div>
   <div class="stats">
-    <div class="stat"><b id="doneKm">0 km</b><span>completados</span></div>
-    <div class="stat"><b>≈111 km</b><span>recorrido</span></div>
+    <div class="stat"><b id="doneKm">0 km</b><span>etapas hechas</span></div>
+    <div class="stat"><b id="liveKm">0,0 km</b><span>GPS hoy</span></div>
     <div class="stat"><b id="stageCount">0/5</b><span>etapas</span></div>
+    <div class="stat"><b id="photosCount">0</b><span>fotos diario</span></div>
   </div>
 </header>
 
 <nav>
-  <button data-tab="route" class="active">Camino</button>
+  <button data-tab="today" class="active">Hoy</button>
+  <button data-tab="route">Etapas</button>
   <button data-tab="nearby">Cerca</button>
   <button data-tab="diary">Diario</button>
-  <button data-tab="credencial">Sellos</button>
+  <button data-tab="people">Gente</button>
   <button data-tab="tools">Más</button>
 </nav>
 
 <main>
-<section id="section-route" class="section active">
+<section id="section-today" class="section active">
+  <div id="todayCard"></div>
+
+  <div class="card">
+    <div class="day">Seguimiento GPS</div>
+    <h2 class="serif">Mi marcha de hoy</h2>
+    <div class="track-panel">
+      <div id="trackingStatus">Seguimiento detenido.</div>
+      <div class="track-grid">
+        <div class="track-stat"><b id="trkDist">0,00 km</b><span>distancia GPS</span></div>
+        <div class="track-stat"><b id="trkTime">00:00</b><span>tiempo</span></div>
+        <div class="track-stat"><b id="trkPace">—</b><span>ritmo medio</span></div>
+      </div>
+      <div class="actions">
+        <button id="trackBtn" class="btn gold" onclick="toggleTracking()">Iniciar marcha</button>
+        <button class="btn secondary" onclick="exportGPX()">Exportar GPX</button>
+        <button class="btn secondary" onclick="resetTrack()">Reiniciar hoy</button>
+      </div>
+    </div>
+    <p class="small">El GPS puede consumir batería. En iPhone, el seguimiento puede pausarse si iOS suspende la app durante mucho tiempo con la pantalla apagada.</p>
+  </div>
+
+  <div class="card">
+    <div class="day">Orientación de etapa</div>
+    <h2 class="serif">¿Cuánto me queda?</h2>
+    <div class="navbox">
+      <div id="navStageName"><b>Etapa no iniciada.</b></div>
+      <div class="route-bar"><div id="routeProgress"></div></div>
+      <div class="navgrid">
+        <div class="navmetric"><b id="navDone">0,0 km</b><span>recorridos hoy por GPS</span></div>
+        <div class="navmetric"><b id="navRemain">—</b><span>restantes estimados</span></div>
+        <div class="navmetric"><b id="navETA">—</b><span>tiempo estimado restante</span></div>
+        <div class="navmetric"><b id="navFinish">—</b><span>llegada estimada</span></div>
+      </div>
+      <div id="nextPoints" style="margin-top:12px"></div>
+      <div class="actions">
+        <button class="btn" onclick="locateForStage()">Actualizar posición</button>
+        <a class="btn secondary" target="_blank" href="https://www.caminodesantiago.gal/es/planifica/las-rutas/via-de-la-plata">Mapa oficial</a>
+      </div>
+      <p class="small">Los kilómetros restantes se estiman restando tu distancia GPS de la longitud planificada de la etapa. No sustituye las flechas amarillas ni la señalización oficial.</p>
+    </div>
+    <div id="batteryBox" class="battery small"></div>
+  </div>
+
+  <div class="card">
+    <div class="day">Tiempo ahora</div>
+    <h2 class="serif">Meteorología en mi posición</h2>
+    <div id="weatherBox" class="small">Pulsa para obtener previsión local.</div>
+    <div class="actions"><button class="btn" onclick="loadWeather()">Actualizar tiempo</button></div>
+  </div>
+
+  <div class="card">
+    <div class="day">Atajo peregrino</div>
+    <h2 class="serif">¿Qué necesito ahora?</h2>
+    <div class="nearby-grid">
+      <button class="nearby-item" onclick="quickNearby('food')"><b>Comer</b><span class="small">Bar, café o restaurante cercano</span></button>
+      <button class="nearby-item" onclick="quickNearby('water')"><b>Agua</b><span class="small">Fuentes y tiendas</span></button>
+      <button class="nearby-item" onclick="quickNearby('pharmacy')"><b>Farmacia</b><span class="small">La más cercana</span></button>
+      <button class="nearby-item" onclick="quickNearby('shop')"><b>Comprar</b><span class="small">Supermercado, tienda o panadería</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="section-route" class="section">
   <div class="card">
     <div class="day">Tu plan</div>
-    <h2 class="serif">El Camino, sin adornos</h2>
-    <p>Ruta pensada para caminarla tú: mochila a la espalda, albergues de peregrinos cuando existen y una única excepción práctica en Dozón, donde el antiguo albergue público cerró.</p>
+    <h2 class="serif">Las 5 etapas</h2>
     <div class="route-summary"><span>18 ago · Ourense → Cea</span><b>22,9 km</b></div>
     <div class="route-summary"><span>19 ago · Cea → Oseira → Dozón</span><b>≈18,8 km</b></div>
     <div class="route-summary"><span>20 ago · Dozón → Silleda</span><b>28,0 km</b></div>
@@ -122,79 +223,46 @@ textarea{min-height:130px;resize:vertical}
 
   <article class="card stage" data-km="22.9" data-stage="1">
     <div class="stage-head"><div><div class="day">Etapa 1 · martes 18</div><h2 class="serif">Ourense → Cea</h2></div><div class="km">22,9 km</div></div>
-    <div class="badges"><span class="badge">Dificultad media</span><span class="badge">≈ 5 h andando</span><span class="badge">Salida: Ponte Vella</span></div>
-    <p>La primera parte manda: salida de Ourense con subida. No quemes piernas. Desde Tamallancos el día se vuelve más rural y entra poco a poco el Camino.</p>
-    <div class="timeline">
-      <div class="stop"><b>Ourense · km 0</b><span class="small">Ponte Vella. Sella antes de salir.</span></div>
-      <div class="stop"><b>Tamallancos · km 12,7</b><span class="small">Buen punto para agua, café y segundo sello.</span></div>
-      <div class="stop"><b>Cea · km 22,9</b><span class="small">Pan de Cea y tarde tranquila.</span></div>
-    </div>
-    <div class="albergue"><strong>★ Albergue de peregrinos de Cea · Casa das Netas</strong><span class="small">Xunta · 42 plazas · 10 € · exclusivo peregrinos · no reserva · Rúa Santo Cristo, 5. Casa tradicional de piedra.</span></div>
-    <div class="tip"><b>Mi elección:</b> dormir aquí aunque sea más básico. Es el albergue natural de la etapa.</div>
-    <div class="actions">
-      <a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+de+peregrinos+de+Cea">Mapa albergue</a>
-      <button class="btn" onclick="completeStage(1)">Marcar hecha</button>
-    </div>
+    <div class="badges"><span class="badge">Media</span><span class="badge">≈5 h</span><span class="badge">Salida: Ponte Vella</span></div>
+    <p>La salida concentra la subida más incómoda. Empieza conservador. Tamallancos es buen punto de parada.</p>
+    <div class="timeline"><div class="stop"><b>Ourense · km 0</b><span class="small">Ponte Vella. Primer sello.</span></div><div class="stop"><b>Tamallancos · km 12,7</b><span class="small">Agua, café y segundo sello.</span></div><div class="stop"><b>Cea · km 22,9</b><span class="small">Pan de Cea y tarde tranquila.</span></div></div>
+    <div class="albergue"><strong>★ Casa das Netas · Albergue de peregrinos de Cea</strong><span class="small">Albergue público · 42 plazas · 10 € publicado · exclusivo peregrinos · sin reserva.</span></div>
+    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+de+peregrinos+de+Cea">Mapa</a><button class="btn" onclick="completeStage(1)">Marcar hecha</button></div>
   </article>
 
   <article class="card stage" data-km="18.8" data-stage="2">
     <div class="stage-head"><div><div class="day">Etapa 2 · miércoles 19</div><h2 class="serif">Cea → Oseira → Dozón</h2></div><div class="km">≈18,8 km</div></div>
-    <div class="badges"><span class="badge">Variante Oseira</span><span class="badge">Montañosa y rural</span><span class="badge">La más especial</span></div>
-    <p>La vía directa Cea–Dozón ronda 14,5–15 km. La variante de Oseira añade unos 4,3 km. Para este viaje, compensa claramente.</p>
-    <div class="timeline">
-      <div class="stop"><b>Cea · km 0</b><span class="small">Toma la variante indicada hacia Oseira.</span></div>
-      <div class="stop"><b>Monasterio de Oseira · ≈ km 10</b><span class="small">Cisterciense. Para, sella y entra si el horario lo permite.</span></div>
-      <div class="stop"><b>O Castro de Dozón · ≈ km 18,8</b><span class="small">Final pequeño; no llegues sin tener claro dónde duermes.</span></div>
-    </div>
-    <div class="albergue"><strong>★ Casa Bubela · O Castro de Dozón</strong><span class="small">Alojamiento sencillo orientado al peregrino. Dormitorio compartido disponible; desayuno incluido y cena por encargo según información publicada.</span></div>
-    <div class="albergue"><strong>♥ Idea alternativa de Camino: dormir en Oseira</strong><span class="small">Albergue del monasterio · 42 plazas · 10 € · no reserva · exclusivo peregrinos. Es posiblemente la noche más singular del tramo, pero obligaría a redistribuir etapas.</span></div>
-    <div class="tip"><b>No me saltaría Oseira.</b> Aunque no duermas allí, es el lugar con más carácter jacobeo de la jornada.</div>
-    <div class="actions">
-      <a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Monasterio+de+Oseira">Mapa Oseira</a>
-      <a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Casa+Bubela+Dozon">Casa Bubela</a>
-      <button class="btn" onclick="completeStage(2)">Marcar hecha</button>
-    </div>
+    <div class="badges"><span class="badge">Variante Oseira</span><span class="badge">Rural</span><span class="badge">Muy recomendable</span></div>
+    <p>La variante de Oseira añade kilómetros frente al trazado directo, pero es el desvío que merece la pena hacer.</p>
+    <div class="timeline"><div class="stop"><b>Cea</b><span class="small">Sigue la variante señalizada a Oseira.</span></div><div class="stop"><b>Monasterio de Oseira</b><span class="small">Para, sella y entra si el horario lo permite.</span></div><div class="stop"><b>O Castro de Dozón</b></div></div>
+    <div class="albergue"><strong>★ Casa Bubela · Dozón</strong><span class="small">Alojamiento sencillo para peregrinos; conviene llevarlo resuelto porque Dozón tiene poca oferta.</span></div>
+    <div class="albergue"><strong>♥ Alternativa singular: albergue del Monasterio de Oseira</strong><span class="small">Si alguna vez quisieras redistribuir etapas, es la noche con más carácter del tramo.</span></div>
+    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Monasterio+de+Oseira">Oseira</a><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Casa+Bubela+Dozon">Casa Bubela</a><button class="btn" onclick="completeStage(2)">Marcar hecha</button></div>
   </article>
 
   <article class="card stage" data-km="28" data-stage="3">
     <div class="stage-head"><div><div class="day">Etapa 3 · jueves 20</div><h2 class="serif">Dozón → Silleda</h2></div><div class="km">28,0 km</div></div>
-    <div class="badges"><span class="badge">La más larga</span><span class="badge">≈ 7 h</span><span class="badge">+433 / −684 m</span></div>
-    <p>Muchos núcleos pequeños, desniveles continuos pero moderados. Pasas por A Laxe, donde confluyen la Vía de la Plata/Sanabrés y el Camino de Invierno.</p>
-    <div class="timeline">
-      <div class="stop"><b>Puxallos · km 6</b></div>
-      <div class="stop"><b>A Laxe · ≈ km 18,5</b><span class="small">Albergue público: plan B si el cuerpo pide acabar antes.</span></div>
-      <div class="stop"><b>Puente de Taboada</b><span class="small">Uno de los tramos bonitos antes de Silleda.</span></div>
-      <div class="stop"><b>Silleda · km 28</b></div>
-    </div>
-    <div class="albergue"><strong>★ Albergue Santa Olaia</strong><span class="small">15 € publicado · 70 plazas · dormitorios pequeños de 3, 4 y 8 · cocina · lavadora/secadora · admite reserva. Valoraciones destacan acogida cordial; edificio antiguo.</span></div>
-    <div class="tip"><b>Plan B muy Camino:</b> si la etapa se te hace larga, quédate en el albergue de peregrinos de A Laxe. No hay premio por sufrir 10 km de más.</div>
-    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+Santa+Olaia+Silleda">Mapa albergue</a><button class="btn" onclick="completeStage(3)">Marcar hecha</button></div>
+    <div class="badges"><span class="badge">La larga</span><span class="badge">≈7 h</span><span class="badge">A Laxe</span></div>
+    <p>Jornada de muchos núcleos pequeños. En A Laxe confluyen el Sanabrés/Vía de la Plata y el Camino de Invierno.</p>
+    <div class="timeline"><div class="stop"><b>A Laxe · ≈km 18,5</b><span class="small">Plan B: albergue público si el cuerpo pide terminar antes.</span></div><div class="stop"><b>Silleda · km 28</b></div></div>
+    <div class="albergue"><strong>★ Albergue Santa Olaia</strong><span class="small">Dormitorios compartidos, cocina y ambiente de peregrinos.</span></div>
+    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+Santa+Olaia+Silleda">Mapa</a><button class="btn" onclick="completeStage(3)">Marcar hecha</button></div>
   </article>
 
   <article class="card stage" data-km="24.4" data-stage="4">
     <div class="stage-head"><div><div class="day">Etapa 4 · viernes 21</div><h2 class="serif">Silleda → Outeiro</h2></div><div class="km">24,4 km</div></div>
     <div class="badges"><span class="badge">Media</span><span class="badge">A Bandeira</span><span class="badge">Ponte Ulla</span></div>
-    <p>Buen día de transición hacia Santiago. En Ponte Ulla compra cena y algo de desayuno: Outeiro es pequeño y el albergue está aislado.</p>
-    <div class="timeline">
-      <div class="stop"><b>A Bandeira · km 7,4</b><span class="small">Servicios.</span></div>
-      <div class="stop"><b>Ponte Ulla · ≈ km 20</b><span class="small">Último punto práctico para comprar provisiones.</span></div>
-      <div class="stop"><b>Outeiro · km 24,4</b></div>
-    </div>
-    <div class="albergue"><strong>★ Albergue de peregrinos de Outeiro</strong><span class="small">Xunta · 32 plazas · 10 € · a pie de Camino · 2 dormitorios de 16 · cocina sin utensilios · entorno tranquilo y aislado.</span></div>
-    <div class="tip"><b>Esta noche tiene sentido.</b> Compra en Ponte Ulla, súbelo tú en la mochila y cena con quien coincida en el albergue.</div>
-    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+de+peregrinos+de+Outeiro+Vedra">Mapa albergue</a><button class="btn" onclick="completeStage(4)">Marcar hecha</button></div>
+    <p>En Ponte Ulla compra cena y desayuno antes de subir a Outeiro.</p>
+    <div class="timeline"><div class="stop"><b>A Bandeira · km 7,4</b><span class="small">Servicios.</span></div><div class="stop"><b>Ponte Ulla · ≈km 20</b><span class="small">Último punto práctico para provisiones.</span></div><div class="stop"><b>Outeiro · km 24,4</b></div></div>
+    <div class="albergue"><strong>★ Albergue de peregrinos de Outeiro</strong><span class="small">Público · 32 plazas · entorno aislado. Ideal para una noche tranquila de Camino.</span></div>
+    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+de+peregrinos+de+Outeiro+Vedra">Mapa</a><button class="btn" onclick="completeStage(4)">Marcar hecha</button></div>
   </article>
 
   <article class="card stage" data-km="16.7" data-stage="5">
     <div class="stage-head"><div><div class="day">Etapa 5 · sábado 22</div><h2 class="serif">Outeiro → Santiago</h2></div><div class="km">16,7 km</div></div>
-    <div class="badges"><span class="badge">Fácil</span><span class="badge">≈ 4 h</span><span class="badge">Última etapa</span></div>
-    <p>Primero bosque, después entorno rural y, finalmente, entrada urbana por Angrois. No la conviertas en una carrera: es una etapa para llegar.</p>
-    <div class="timeline">
-      <div class="stop"><b>Lestedo · km 3,1</b><span class="small">Café temprano disponible en la zona. Desvío opcional al Pico Sacro: +3,6 km aprox. ida/vuelta y desnivel; yo no lo haría el último día salvo que te sobren piernas y tiempo.</span></div>
-      <div class="stop"><b>Angrois</b><span class="small">Ya se siente Santiago.</span></div>
-      <div class="stop"><b>Praza do Obradoiro · km 16,7</b></div>
-    </div>
-    <div class="albergue"><strong>Después de llegar</strong><span class="small">Catedral → abrazo/llegada → Oficina del Peregrino, Rúa Carretas 33. Horario oficial publicado: 09:00–19:00.</span></div>
+    <div class="badges"><span class="badge">Fácil</span><span class="badge">≈4 h</span><span class="badge">Llegada</span></div>
+    <p>No la conviertas en una carrera. Es una etapa para llegar, mirar y disfrutar el Obradoiro.</p>
+    <div class="timeline"><div class="stop"><b>Lestedo · km 3,1</b></div><div class="stop"><b>Angrois</b></div><div class="stop"><b>Praza do Obradoiro · km 16,7</b></div></div>
     <div class="actions"><a class="btn gold" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Praza+do+Obradoiro+Santiago+de+Compostela">Obradoiro</a><button class="btn" onclick="completeStage(5)">Marcar hecha</button></div>
   </article>
 </section>
@@ -203,16 +271,23 @@ textarea{min-height:130px;resize:vertical}
   <div class="card">
     <div class="day">GPS + OpenStreetMap</div>
     <h2 class="serif">¿Qué tengo alrededor?</h2>
-    <p>Usa tu ubicación para buscar servicios útiles a pie: bares, restaurantes, supermercados, farmacias, fuentes y alojamientos. No necesita cuenta ni clave API.</p>
-    <div class="actions"><button class="btn" onclick="findNearby()">Usar mi ubicación</button><button class="btn secondary" onclick="openMapsAround()">Abrir mapa cerca de mí</button></div>
+    <div class="chips">
+      <button class="chip active" data-filter="all" onclick="setFilter(this)">Todo</button>
+      <button class="chip" data-filter="food" onclick="setFilter(this)">Comer</button>
+      <button class="chip" data-filter="water" onclick="setFilter(this)">Agua</button>
+      <button class="chip" data-filter="shop" onclick="setFilter(this)">Comprar</button>
+      <button class="chip" data-filter="pharmacy" onclick="setFilter(this)">Farmacia</button>
+      <button class="chip" data-filter="sleep" onclick="setFilter(this)">Dormir</button>
+    </div>
+    <div class="actions"><button class="btn" onclick="findNearby()">Buscar alrededor</button><button class="btn secondary" onclick="openMapsAround()">Abrir mapa</button></div>
     <div id="locationStatus" class="live"><strong>Ubicación:</strong> todavía no solicitada.</div>
     <div id="nearbyResults" class="nearby-grid"></div>
   </div>
   <div class="card">
-    <h3>Preguntarme desde el Camino</h3>
-    <p class="small">Esta versión no mete una clave de OpenAI dentro del HTML —sería inseguro—. El botón crea un mensaje con tu ubicación y el contexto del Camino para que lo pegues en ChatGPT.</p>
-    <textarea id="aiQuestion" placeholder="Ej.: llevo 18 km, tengo hambre y quiero algo sencillo sin desviarme mucho..."></textarea>
-    <div class="actions"><button class="btn" onclick="makeAIPrompt()">Preparar consulta con mi ubicación</button></div>
+    <h3>Preguntar a ChatGPT con contexto</h3>
+    <p class="small">La app añade tus coordenadas y el contexto de la etapa. No guarda claves de OpenAI dentro del HTML.</p>
+    <textarea id="aiQuestion" placeholder="Ej.: llevo 18 km, quiero comer algo sencillo y no desviarme más de 500 m..."></textarea>
+    <div class="actions"><button class="btn" onclick="makeAIPrompt()">Copiar consulta inteligente</button><a class="btn secondary" target="_blank" href="https://chatgpt.com/">Abrir ChatGPT</a></div>
   </div>
 </section>
 
@@ -232,6 +307,7 @@ textarea{min-height:130px;resize:vertical}
       <button class="btn" onclick="saveEntry()">Guardar entrada</button>
     </div>
     <div id="pendingPhotos" class="photo-grid"></div>
+    <p class="small">Marca una foto con ★ para convertirla en el “momento del día”.</p>
   </div>
   <div class="card">
     <h3 class="serif">Mis páginas</h3>
@@ -239,32 +315,37 @@ textarea{min-height:130px;resize:vertical}
   </div>
 </section>
 
-<section id="section-credencial" class="section">
+<section id="section-people" class="section">
   <div class="card">
-    <div class="day">Compostela</div>
-    <h2 class="serif">Control de sellos</h2>
-    <div class="alert">La Oficina del Peregrino indica que en los últimos 100 km a pie es importante llevar <b>al menos 2 sellos por día</b>. La credencial oficial también es necesaria para determinados albergues de peregrinos.</div>
-    <div id="stampDays"></div>
+    <div class="day">Las personas también son Camino</div>
+    <h2 class="serif">Gente que he conocido</h2>
+    <input type="text" id="personName" placeholder="Nombre"/>
+    <input type="text" id="personCountry" placeholder="País / ciudad" style="margin-top:8px"/>
+    <input type="text" id="personWhere" placeholder="Dónde nos conocimos" style="margin-top:8px"/>
+    <textarea id="personNote" placeholder="Una frase, historia o detalle que quieras recordar..." style="margin-top:8px"></textarea>
+    <div class="actions"><label class="btn secondary" for="personPhoto">Foto</label><input id="personPhoto" type="file" accept="image/*" style="display:none"/><button class="btn" onclick="savePerson()">Guardar persona</button></div>
+    <div id="personPhotoPreview" class="photo-grid"></div>
   </div>
+  <div class="card"><div id="peopleList"></div></div>
 </section>
 
 <section id="section-tools" class="section">
   <div class="card">
     <h2 class="serif">Ourense · antes de salir</h2>
-    <p><b>Plan sin prisas:</b> As Burgas → casco histórico → Catedral → Praza do Ferro / Os Viños → Ponte Vella para reconocer la salida del martes. Con calor fuerte, deja el paseo largo para última hora.</p>
-    <div class="nearby-grid">
-      <div class="nearby-item"><b>As Burgas</b><span class="small">El símbolo termal de la ciudad.</span></div>
-      <div class="nearby-item"><b>Catedral</b><span class="small">San Martiño. Entra si coincide con horario.</span></div>
-      <div class="nearby-item"><b>Os Viños</b><span class="small">Tapeo por el casco antiguo.</span></div>
-      <div class="nearby-item"><b>Ponte Vella</b><span class="small">Tu punto de salida del Camino.</span></div>
-    </div>
+    <p><b>As Burgas → casco histórico → Catedral → Praza do Ferro / Os Viños → Ponte Vella.</b> Reconocer el punto de salida el día anterior te ahorra dudas de madrugada.</p>
     <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/dir/As+Burgas,+Ourense/Catedral+de+Ourense/Praza+do+Ferro,+Ourense/Ponte+Vella,+Ourense">Ruta a pie</a></div>
   </div>
 
   <div class="card">
-    <h3 class="serif">Checklist de peregrino</h3>
+    <h3 class="serif">Sellos para la Compostela</h3>
+    <div class="alert">Objetivo práctico: <b>2 sellos al día</b> en este tramo final. Lleva siempre la credencial a mano.</div>
+    <div id="stampDays"></div>
+  </div>
+
+  <div class="card">
+    <h3 class="serif">Checklist</h3>
     <label class="check"><input type="checkbox" data-check="credencial"> Credencial + DNI</label>
-    <label class="check"><input type="checkbox" data-check="agua"> Agua suficiente para la etapa</label>
+    <label class="check"><input type="checkbox" data-check="agua"> Agua suficiente</label>
     <label class="check"><input type="checkbox" data-check="proteccion"> Gorra / protector solar</label>
     <label class="check"><input type="checkbox" data-check="pies"> Vaselina / Compeed / mini botiquín</label>
     <label class="check"><input type="checkbox" data-check="cargador"> Móvil + cable + batería</label>
@@ -273,81 +354,221 @@ textarea{min-height:130px;resize:vertical}
   </div>
 
   <div class="card">
+    <h3 class="serif">Seguridad y utilidad</h3>
+    <div class="nearby-grid">
+      <a class="nearby-item" href="tel:112"><b>Emergencias 112</b><span class="small">Llamada directa</span></a>
+      <button class="nearby-item" onclick="copyCoordinates()"><b>Copiar coordenadas</b><span class="small">Para enviarlas si necesitas ayuda</span></button>
+    </div>
+  </div>
+
+  <div class="card">
     <h3 class="serif">Guardar, compartir e imprimir</h3>
-    <p class="small">El diario se guarda en este navegador. Haz una copia de seguridad si vas a depender de él.</p>
+    <p class="small">El diario vive en este dispositivo. Haz copia de seguridad durante el Camino.</p>
     <div class="actions">
-      <button class="btn" onclick="window.print()">Imprimir / guardar PDF</button>
+      <button class="btn" onclick="window.print()">Imprimir / PDF</button>
       <button class="btn secondary" onclick="exportBackup()">Exportar copia</button>
       <label class="btn secondary" for="importFile">Importar copia</label><input id="importFile" type="file" accept=".json" style="display:none"/>
       <button class="btn secondary" onclick="shareDiary()">Compartir resumen</button>
     </div>
   </div>
-
-  <div class="card">
-    <h3 class="serif">Fuentes de la guía</h3>
-    <p class="small">Distancias y trazado: Camino de Santiago en Galicia (Xunta) y Gronze. Datos de albergues: Gronze y webs de los alojamientos. Requisitos de la Compostela: Oficina de Acogida al Peregrino. Revisa horarios y disponibilidad el mismo día: pueden cambiar.</p>
-  </div>
 </section>
 </main>
-<div class="footer-note">Mi Camino Sanabrés · Los datos del diario permanecen en tu dispositivo salvo que tú los exportes o compartas.</div>
+<div class="footer-note">Mi Camino Sanabrés · Tus datos permanecen en tu dispositivo salvo que tú los exportes o compartas.</div>
 </div>
-
-<div class="modal" id="nearbyModal"><div class="sheet"><div class="sheet-head"><h3>Cerca de ti</h3><button class="x" onclick="closeModal()">×</button></div><div id="modalContent"></div></div></div>
 
 <script>
 const STAGES=[
- {id:1,date:'2026-08-18',name:'Ourense → Cea',km:22.9},
- {id:2,date:'2026-08-19',name:'Cea → Oseira → Dozón',km:18.8},
- {id:3,date:'2026-08-20',name:'Dozón → Silleda',km:28.0},
- {id:4,date:'2026-08-21',name:'Silleda → Outeiro',km:24.4},
- {id:5,date:'2026-08-22',name:'Outeiro → Santiago',km:16.7}
+ {id:1,date:'2026-08-18',name:'Ourense → Cea',km:22.9,from:'Ourense',to:'Cea'},
+ {id:2,date:'2026-08-19',name:'Cea → Oseira → Dozón',km:18.8,from:'Cea',to:'Dozón'},
+ {id:3,date:'2026-08-20',name:'Dozón → Silleda',km:28.0,from:'Dozón',to:'Silleda'},
+ {id:4,date:'2026-08-21',name:'Silleda → Outeiro',km:24.4,from:'Silleda',to:'Outeiro'},
+ {id:5,date:'2026-08-22',name:'Outeiro → Santiago',km:16.7,from:'Outeiro',to:'Santiago'}
 ];
-let state=JSON.parse(localStorage.getItem('caminoState')||'{"completed":[],"entries":[],"stamps":{},"checks":{}}');
-let currentMood='', pendingPhotos=[], lastPos=null;
+const STAGE_POINTS={
+1:[
+ {name:'Salida · Ponte Vella',km:0,lat:42.3455,lon:-7.8668},
+ {name:'Tamallancos',km:12.7,lat:42.4147,lon:-7.9307},
+ {name:'Cea',km:22.9,lat:42.4742,lon:-7.9870}
+],
+2:[
+ {name:'Cea',km:0,lat:42.4742,lon:-7.9870},
+ {name:'Monasterio de Oseira',km:10.0,lat:42.5387,lon:-7.9504},
+ {name:'O Castro de Dozón',km:18.8,lat:42.5852,lon:-8.0488}
+],
+3:[
+ {name:'O Castro de Dozón',km:0,lat:42.5852,lon:-8.0488},
+ {name:'A Laxe / Bendoiro',km:18.5,lat:42.6836,lon:-8.1760},
+ {name:'Silleda',km:28.0,lat:42.6968,lon:-8.2466}
+],
+4:[
+ {name:'Silleda',km:0,lat:42.6968,lon:-8.2466},
+ {name:'A Bandeira',km:7.4,lat:42.7561,lon:-8.2417},
+ {name:'Ponte Ulla',km:20.0,lat:42.7894,lon:-8.3946},
+ {name:'Outeiro',km:24.4,lat:42.8102,lon:-8.4318}
+],
+5:[
+ {name:'Outeiro',km:0,lat:42.8102,lon:-8.4318},
+ {name:'Lestedo',km:3.1,lat:42.8347,lon:-8.4599},
+ {name:'Angrois',km:13.3,lat:42.8639,lon:-8.5155},
+ {name:'Praza do Obradoiro',km:16.7,lat:42.8806,lon:-8.5457}
+]
+};
+let state=JSON.parse(localStorage.getItem('caminoState')||'{}');
+state.completed ||= []; state.entries ||= []; state.stamps ||= {}; state.checks ||= {}; state.people ||= [];
+state.track ||= {date:null,points:[],startedAt:null,elapsed:0,running:false};
+let currentMood='', pendingPhotos=[], pendingStar=-1, personPhotoData=null, lastPos=null, nearbyItems=[], nearbyFilter='all';
+let watchId=null, timerId=null;
+
 function persist(){localStorage.setItem('caminoState',JSON.stringify(state));renderAll()}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById('section-'+b.dataset.tab).classList.add('active')});
+function localDateISO(){const d=new Date();return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
+function currentStage(){const today=localDateISO();return STAGES.find(s=>s.date===today)||null}
+function nextStage(){const today=localDateISO();return STAGES.find(s=>s.date>today)||null}
+function formatDate(d){return new Date(d+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+function openTab(tab){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById('section-'+tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+
 function completeStage(id){const i=state.completed.indexOf(id); i>=0?state.completed.splice(i,1):state.completed.push(id);persist()}
-function renderProgress(){let km=STAGES.filter(s=>state.completed.includes(s.id)).reduce((a,b)=>a+b.km,0);document.getElementById('doneKm').textContent=km.toFixed(1)+' km';document.getElementById('stageCount').textContent=state.completed.length+'/5';document.getElementById('progress').style.width=(state.completed.length/5*100)+'%';document.querySelectorAll('.stage').forEach(el=>{const id=+el.dataset.stage;const btn=el.querySelector('button[onclick^="completeStage"]');if(btn)btn.textContent=state.completed.includes(id)?'✓ Etapa hecha':'Marcar hecha'})}
+function renderToday(){
+ const nowStage=currentStage(), next=nextStage(), today=localDateISO();
+ let hero='', card='';
+ if(nowStage){hero=`<b>Hoy: ${nowStage.name}</b><span>${formatDate(nowStage.date)} · ${nowStage.km} km</span>`;
+ card=`<div class="card today"><div class="day">Etapa de hoy</div><div class="stage-head"><div><h2 class="serif">${nowStage.name}</h2><div class="small">${formatDate(nowStage.date)}</div></div><div class="km">${nowStage.km} km</div></div><div class="tip">Abre “Etapas” para ver paradas y albergue. Usa “Cerca” cuando necesites comer, agua, farmacia o provisiones.</div><div class="actions"><button class="btn" onclick="openTab('route')">Ver etapa</button><button class="btn secondary" onclick="findNearby();openTab('nearby')">Qué hay cerca</button></div></div>`;
+ }else if(next){const diff=Math.ceil((new Date(next.date+'T12:00:00')-new Date(today+'T12:00:00'))/86400000);hero=`<b>${diff===1?'Mañana':'Próxima'}: ${next.name}</b><span>${formatDate(next.date)} · ${next.km} km</span>`;card=`<div class="card today"><div class="day">${diff===1?'Mañana empiezas':'Próxima etapa'}</div><h2 class="serif">${next.name}</h2><p>${next.km} km. Revisa credencial, agua, batería y alojamiento.</p><div class="actions"><button class="btn" onclick="openTab('route')">Preparar etapa</button></div></div>`}
+ else {hero=`<b>Camino completado</b><span>Ourense → Santiago</span>`;card=`<div class="card today"><div class="day">Final</div><h2 class="serif">Ya estás en Santiago</h2><p>Completa el diario, elige tus fotos ⭐ y genera una copia en PDF.</p><div class="actions"><button class="btn" onclick="openTab('diary')">Ver diario</button><button class="btn secondary" onclick="window.print()">Crear PDF</button></div></div>`}
+ document.getElementById('todayHero').innerHTML=hero; document.getElementById('todayCard').innerHTML=card;
+}
+function renderProgress(){let km=STAGES.filter(s=>state.completed.includes(s.id)).reduce((a,b)=>a+b.km,0);document.getElementById('doneKm').textContent=km.toFixed(1)+' km';document.getElementById('stageCount').textContent=state.completed.length+'/5';document.getElementById('progress').style.width=(state.completed.length/5*100)+'%';document.getElementById('photosCount').textContent=state.entries.reduce((n,e)=>n+(e.photos?.length||0),0);document.querySelectorAll('.stage').forEach(el=>{const id=+el.dataset.stage;const btn=el.querySelector('button[onclick^="completeStage"]');if(btn)btn.textContent=state.completed.includes(id)?'✓ Etapa hecha':'Marcar hecha'})}
+
 document.querySelectorAll('.mood').forEach(b=>b.onclick=()=>{currentMood=b.dataset.mood;document.querySelectorAll('.mood').forEach(x=>x.classList.toggle('selected',x===b))});
-document.getElementById('photoInput').addEventListener('change',async e=>{for(const f of e.target.files){if(pendingPhotos.length>=8)break;pendingPhotos.push(await compressImage(f,1280,.76))}renderPending();e.target.value=''});
+document.getElementById('photoInput').addEventListener('change',async e=>{for(const f of e.target.files){if(pendingPhotos.length>=10)break;pendingPhotos.push(await compressImage(f,1400,.78))}renderPending();e.target.value=''});
 function compressImage(file,max,q){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{let w=im.width,h=im.height;if(Math.max(w,h)>max){const s=max/Math.max(w,h);w*=s;h*=s}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',q))};im.src=r.result};r.readAsDataURL(file)})}
-function renderPending(){document.getElementById('pendingPhotos').innerHTML=pendingPhotos.map((p,i)=>`<div class="photo"><img src="${p}"><button onclick="pendingPhotos.splice(${i},1);renderPending()">×</button></div>`).join('')}
-function saveEntry(){const text=document.getElementById('entryText').value.trim(),place=document.getElementById('entryPlace').value.trim(),date=document.getElementById('entryDate').value;if(!text&&!place&&!pendingPhotos.length)return alert('Escribe algo o añade una foto.');state.entries.unshift({id:Date.now(),date,place,mood:currentMood,text,photos:[...pendingPhotos]});pendingPhotos=[];document.getElementById('entryText').value='';document.getElementById('entryPlace').value='';currentMood='';document.querySelectorAll('.mood').forEach(x=>x.classList.remove('selected'));renderPending();persist()}
+function renderPending(){document.getElementById('pendingPhotos').innerHTML=pendingPhotos.map((p,i)=>`<div class="photo"><img src="${p}"><button class="star ${pendingStar===i?'on':''}" onclick="pendingStar=${pendingStar===i?-1:i};renderPending()">★</button><button onclick="removePending(${i})">×</button></div>`).join('')}
+function removePending(i){pendingPhotos.splice(i,1);if(pendingStar===i)pendingStar=-1;else if(pendingStar>i)pendingStar--;renderPending()}
+function saveEntry(){const text=document.getElementById('entryText').value.trim(),place=document.getElementById('entryPlace').value.trim(),date=document.getElementById('entryDate').value;if(!text&&!place&&!pendingPhotos.length)return alert('Escribe algo o añade una foto.');state.entries.unshift({id:Date.now(),date,place,mood:currentMood,text,photos:[...pendingPhotos],star:pendingStar});pendingPhotos=[];pendingStar=-1;document.getElementById('entryText').value='';document.getElementById('entryPlace').value='';currentMood='';document.querySelectorAll('.mood').forEach(x=>x.classList.remove('selected'));renderPending();persist()}
 function deleteEntry(id){if(confirm('¿Borrar esta entrada?')){state.entries=state.entries.filter(e=>e.id!==id);persist()}}
-function renderEntries(){const box=document.getElementById('entries');if(!state.entries.length){box.innerHTML='<p class="small">Todavía no hay entradas. La primera aparecerá aquí.</p>';return}box.innerHTML=state.entries.map(e=>`<article class="entry"><div class="day">${e.date||''} ${e.mood?'· '+e.mood:''}</div><h3>${escapeHtml(e.place||'Diario')}</h3><p>${escapeHtml(e.text||'').replace(/\n/g,'<br>')}</p>${e.photos?.length?`<div class="photo-grid">${e.photos.map(p=>`<div class="photo"><img src="${p}"></div>`).join('')}</div>`:''}<div class="actions no-print"><button class="btn danger" onclick="deleteEntry(${e.id})">Borrar</button></div></article>`).join('')}
+function renderEntries(){const box=document.getElementById('entries');if(!state.entries.length){box.innerHTML='<p class="small">Todavía no hay entradas.</p>';return}box.innerHTML=state.entries.map(e=>`<article class="entry"><div class="day">${e.date||''} ${e.mood?'· '+e.mood:''}</div><h3>${escapeHtml(e.place||'Diario')}</h3><p>${escapeHtml(e.text||'').replace(/\n/g,'<br>')}</p>${e.photos?.length?`<div class="photo-grid">${e.photos.map((p,i)=>`<div class="photo"><img src="${p}">${e.star===i?'<button class="star on">★</button>':''}</div>`).join('')}</div>`:''}<div class="actions no-print"><button class="btn danger" onclick="deleteEntry(${e.id})">Borrar</button></div></article>`).join('')}
+
+document.getElementById('personPhoto').addEventListener('change',async e=>{if(e.target.files[0]){personPhotoData=await compressImage(e.target.files[0],700,.76);document.getElementById('personPhotoPreview').innerHTML=`<div class="photo"><img src="${personPhotoData}"></div>`}e.target.value=''});
+function savePerson(){const name=document.getElementById('personName').value.trim();if(!name)return alert('Pon al menos el nombre.');state.people.unshift({id:Date.now(),name,country:document.getElementById('personCountry').value.trim(),where:document.getElementById('personWhere').value.trim(),note:document.getElementById('personNote').value.trim(),photo:personPhotoData});['personName','personCountry','personWhere','personNote'].forEach(id=>document.getElementById(id).value='');personPhotoData=null;document.getElementById('personPhotoPreview').innerHTML='';persist()}
+function deletePerson(id){if(confirm('¿Borrar esta persona?')){state.people=state.people.filter(p=>p.id!==id);persist()}}
+function renderPeople(){const b=document.getElementById('peopleList');if(!state.people.length){b.innerHTML='<p class="small">Todavía no has guardado a nadie.</p>';return}b.innerHTML=state.people.map(p=>`<div class="person">${p.photo?`<img class="avatar" src="${p.photo}">`:`<div class="avatar"></div>`}<div><b>${escapeHtml(p.name)}</b><div class="small">${escapeHtml([p.country,p.where].filter(Boolean).join(' · '))}</div>${p.note?`<div>${escapeHtml(p.note)}</div>`:''}</div><button class="btn danger no-print" onclick="deletePerson(${p.id})">×</button></div>`).join('')}
+
 function renderStamps(){const box=document.getElementById('stampDays');box.innerHTML=STAGES.map(s=>{const n=state.stamps[s.id]||0;return `<div class="route-summary"><div><b>${s.date.split('-').reverse().slice(0,2).join('/')} · ${s.name}</b><div class="small">${n>=2?'✓ mínimo cubierto':'Objetivo: 2 sellos'}</div></div><div class="actions" style="margin:0"><button class="btn secondary" onclick="stamp(${s.id},-1)">−</button><b style="padding:10px">${n}</b><button class="btn" onclick="stamp(${s.id},1)">+</button></div></div>`}).join('')}
 function stamp(id,d){state.stamps[id]=Math.max(0,(state.stamps[id]||0)+d);persist()}
 document.querySelectorAll('[data-check]').forEach(c=>{c.checked=!!state.checks[c.dataset.check];c.onchange=()=>{state.checks[c.dataset.check]=c.checked;localStorage.setItem('caminoState',JSON.stringify(state))}})
 function escapeHtml(s){return (s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function renderAll(){renderProgress();renderEntries();renderStamps()}
-function getLocation(){return new Promise((res,rej)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{lastPos={lat:p.coords.latitude,lon:p.coords.longitude};res(lastPos)},rej,{enableHighAccuracy:true,timeout:12000,maximumAge:120000}):rej(new Error('Geolocalización no disponible')))}
-async function findNearby(){
- const out=document.getElementById('nearbyResults'),st=document.getElementById('locationStatus');out.innerHTML='<div class="loading">Buscando alrededor…</div>';
- try{const p=await getLocation();st.innerHTML=`<strong>Ubicación:</strong> ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}`;
- const q=`[out:json][timeout:15];(nwr(around:1200,${p.lat},${p.lon})["amenity"~"restaurant|cafe|bar|pharmacy|drinking_water"];nwr(around:1200,${p.lat},${p.lon})["shop"~"supermarket|convenience|bakery"];nwr(around:1200,${p.lat},${p.lon})["tourism"~"hostel|alpine_hut"];);out center tags 35;`;
- const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:q});if(!r.ok)throw new Error('Servicio de mapa ocupado');
- const data=await r.json();const items=data.elements.map(x=>{const lat=x.lat||x.center?.lat,lon=x.lon||x.center?.lon,t=x.tags||{},name=t.name||labelType(t);return {name,type:labelType(t),lat,lon,dist:haversine(p.lat,p.lon,lat,lon)}}).filter(x=>x.lat&&x.lon).sort((a,b)=>a.dist-b.dist).slice(0,18);
- out.innerHTML=items.length?items.map(x=>`<div class="nearby-item"><b>${escapeHtml(x.name)}</b><span class="small">${x.type} · ${Math.round(x.dist)} m</span><div><a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}&travelmode=walking">Ir andando</a></div></div>`).join(''):'<p>No encuentro servicios etiquetados en 1,2 km.</p>';
- }catch(e){out.innerHTML=`<p>No he podido obtener la ubicación o los datos del mapa: ${escapeHtml(e.message)}.</p>`}
-}
-function labelType(t){if(t.amenity==='drinking_water')return 'Fuente';if(t.amenity==='pharmacy')return 'Farmacia';if(t.amenity==='restaurant')return 'Restaurante';if(t.amenity==='cafe')return 'Café';if(t.amenity==='bar')return 'Bar';if(t.shop==='supermarket')return 'Supermercado';if(t.shop==='convenience')return 'Tienda';if(t.shop==='bakery')return 'Panadería';if(t.tourism==='hostel')return 'Albergue';return 'Servicio'}
+
+function getLocation(){return new Promise((res,rej)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{lastPos={lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy};res(lastPos)},rej,{enableHighAccuracy:true,timeout:15000,maximumAge:60000}):rej(new Error('Geolocalización no disponible')))}
 function haversine(a,b,c,d){const R=6371000,to=x=>x*Math.PI/180,da=to(c-a),db=to(d-b);const x=Math.sin(da/2)**2+Math.cos(to(a))*Math.cos(to(c))*Math.sin(db/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
-async function openMapsAround(){try{const p=lastPos||await getLocation();window.open(`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`,'_blank')}catch(e){alert('Necesito permiso de ubicación.')}}
-async function makeAIPrompt(){try{const p=lastPos||await getLocation();const q=document.getElementById('aiQuestion').value.trim();const prompt=`Estoy haciendo a pie el Camino Sanabrés Ourense–Santiago, con mochila y durmiendo en albergues. Estoy en GPS ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}. ${q||'Dime qué tengo cerca que merezca la pena para un peregrino: dónde comer sencillo, beber agua, comprar provisiones o ver algo interesante sin desviarme demasiado.'} Prioriza opciones cercanas y comprueba que estén abiertas si puedes.`;await navigator.clipboard.writeText(prompt);alert('Consulta copiada. Abre ChatGPT y pégala; ya incluye tu ubicación y contexto.')}catch(e){alert('No he podido preparar la consulta: '+e.message)}}
-function exportBackup(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-camino-sanabres-backup.json';a.click();URL.revokeObjectURL(a.href)}
-document.getElementById('importFile').onchange=e=>{const r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);persist();alert('Copia importada.')}catch{alert('El archivo no es una copia válida.')}};if(e.target.files[0])r.readAsText(e.target.files[0])}
-async function shareDiary(){const text=`Mi Camino Sanabrés · Ourense → Santiago\nEtapas completadas: ${state.completed.length}/5\nDiario: ${state.entries.length} entradas.`;if(navigator.share){try{await navigator.share({title:'Mi Camino Sanabrés',text})}catch{}}else{await navigator.clipboard.writeText(text);alert('Resumen copiado.')}}
-function closeModal(){document.getElementById('nearbyModal').classList.remove('open')}
-renderAll();
-</script>
-
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js').catch(console.error);
-  });
+function labelType(t){if(t.amenity==='drinking_water')return 'Fuente';if(t.amenity==='pharmacy')return 'Farmacia';if(t.amenity==='restaurant')return 'Restaurante';if(t.amenity==='cafe')return 'Café';if(t.amenity==='bar')return 'Bar';if(t.shop==='supermarket')return 'Supermercado';if(t.shop==='convenience')return 'Tienda';if(t.shop==='bakery')return 'Panadería';if(t.tourism==='hostel')return 'Albergue';if(t.tourism==='hotel')return 'Alojamiento';return 'Servicio'}
+function itemGroup(t){if(['restaurant','cafe','bar'].includes(t.amenity))return 'food';if(t.amenity==='drinking_water')return 'water';if(t.amenity==='pharmacy')return 'pharmacy';if(['supermarket','convenience','bakery'].includes(t.shop))return 'shop';if(['hostel','hotel','guest_house'].includes(t.tourism))return 'sleep';return 'all'}
+async function findNearby(){
+ const out=document.getElementById('nearbyResults'),st=document.getElementById('locationStatus');out.innerHTML='<div class="small">Buscando alrededor…</div>';
+ try{const p=await getLocation();st.innerHTML=`<strong>Ubicación:</strong> ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)} · precisión ±${Math.round(p.accuracy||0)} m`;
+ const q=`[out:json][timeout:18];(nwr(around:1500,${p.lat},${p.lon})["amenity"~"restaurant|cafe|bar|pharmacy|drinking_water"];nwr(around:1500,${p.lat},${p.lon})["shop"~"supermarket|convenience|bakery"];nwr(around:1500,${p.lat},${p.lon})["tourism"~"hostel|hotel|guest_house"];);out center tags 60;`;
+ const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:q});if(!r.ok)throw new Error('Servicio de mapa ocupado');
+ const data=await r.json();nearbyItems=data.elements.map(x=>{const lat=x.lat||x.center?.lat,lon=x.lon||x.center?.lon,t=x.tags||{};return {name:t.name||labelType(t),type:labelType(t),group:itemGroup(t),lat,lon,dist:haversine(p.lat,p.lon,lat,lon)}}).filter(x=>x.lat&&x.lon).sort((a,b)=>a.dist-b.dist);renderNearby();
+ }catch(e){out.innerHTML=`<p>No he podido obtener ubicación/datos: ${escapeHtml(e.message)}.</p>`}
 }
-</script>
+function renderNearby(){const out=document.getElementById('nearbyResults');const arr=nearbyItems.filter(x=>nearbyFilter==='all'||x.group===nearbyFilter).slice(0,18);out.innerHTML=arr.length?arr.map(x=>`<div class="nearby-item"><b>${escapeHtml(x.name)}</b><span class="small">${x.type} · ${Math.round(x.dist)} m</span><div><a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}&travelmode=walking">Ir andando</a></div></div>`).join(''):'<p class="small">No encuentro resultados de este tipo en 1,5 km.</p>'}
+function setFilter(btn){nearbyFilter=btn.dataset.filter;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===btn));renderNearby()}
+async function quickNearby(kind){openTab('nearby');nearbyFilter=kind;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===kind));await findNearby()}
+async function openMapsAround(){try{const p=lastPos||await getLocation();window.open(`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`,'_blank')}catch(e){alert('Necesito permiso de ubicación.')}}
+async function makeAIPrompt(){try{const p=lastPos||await getLocation();const q=document.getElementById('aiQuestion').value.trim();const s=currentStage();const prompt=`Estoy haciendo a pie el Camino Sanabrés Ourense–Santiago, con mochila y durmiendo en albergues. Estoy en GPS ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}.${s?' Mi etapa de hoy es '+s.name+' ('+s.km+' km).':''} ${q||'Dime qué tengo cerca que merezca la pena para un peregrino: dónde comer sencillo, beber agua, comprar provisiones o ver algo interesante sin desviarme demasiado.'} Prioriza opciones cercanas y comprueba horarios actuales si puedes.`;await navigator.clipboard.writeText(prompt);alert('Consulta copiada. Abre ChatGPT y pégala.')}catch(e){alert('No he podido preparar la consulta: '+e.message)}}
 
+async function loadWeather(){
+ const box=document.getElementById('weatherBox'); box.textContent='Consultando…';
+ try{const p=lastPos||await getLocation();const url=`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,precipitation,wind_speed_10m&hourly=temperature_2m,precipitation_probability&forecast_days=2&timezone=auto`;const r=await fetch(url);if(!r.ok)throw new Error('No disponible');const d=await r.json();const c=d.current;let upcoming=[];const now=Date.now();for(let i=0;i<d.hourly.time.length;i++){const t=new Date(d.hourly.time[i]).getTime();if(t>=now && upcoming.length<3)upcoming.push({time:d.hourly.time[i],temp:d.hourly.temperature_2m[i],rain:d.hourly.precipitation_probability[i]})}
+ box.innerHTML=`<div class="weather-grid"><div class="weather-item"><b>${Math.round(c.temperature_2m)} °C</b><span class="small">sensación ${Math.round(c.apparent_temperature)} °C</span></div><div class="weather-item"><b>${Math.round(c.wind_speed_10m)} km/h</b><span class="small">viento</span></div><div class="weather-item"><b>${c.precipitation||0} mm</b><span class="small">precipitación ahora</span></div></div><hr class="sep"><div class="weather-grid">${upcoming.map(x=>`<div class="weather-item"><b>${new Date(x.time).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</b><span class="small">${Math.round(x.temp)} °C · lluvia ${x.rain??0}%</span></div>`).join('')}</div><p class="small">Datos meteorológicos: Open-Meteo. Comprueba avisos oficiales si hay calor extremo, tormentas u otras condiciones adversas.</p>`;
+ }catch(e){box.textContent='No he podido obtener el tiempo ahora.'}
+}
+
+function ensureTrackToday(){const d=localDateISO();if(state.track.date!==d){state.track={date:d,points:[],startedAt:null,elapsed:0,running:false};localStorage.setItem('caminoState',JSON.stringify(state))}}
+function toggleTracking(){ensureTrackToday();state.track.running?stopTracking():startTracking()}
+function startTracking(){
+ if(!navigator.geolocation)return alert('GPS no disponible.');
+ ensureTrackToday();state.track.running=true;state.track.startedAt=Date.now();localStorage.setItem('caminoState',JSON.stringify(state));
+ watchId=navigator.geolocation.watchPosition(pos=>{const p={lat:pos.coords.latitude,lon:pos.coords.longitude,t:Date.now(),acc:pos.coords.accuracy};lastPos=p;const prev=state.track.points.at(-1);if(!prev || haversine(prev.lat,prev.lon,p.lat,p.lon)>=8){state.track.points.push(p);localStorage.setItem('caminoState',JSON.stringify(state));renderTrack()}},err=>{document.getElementById('trackingStatus').textContent='Error GPS: '+err.message},{enableHighAccuracy:true,maximumAge:3000,timeout:15000});
+ timerId=setInterval(renderTrack,1000);renderTrack()
+}
+function stopTracking(){if(state.track.running && state.track.startedAt){state.track.elapsed+=(Date.now()-state.track.startedAt);state.track.startedAt=null}state.track.running=false;if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}if(timerId){clearInterval(timerId);timerId=null}localStorage.setItem('caminoState',JSON.stringify(state));renderTrack()}
+function trackDistance(){let m=0;for(let i=1;i<state.track.points.length;i++)m+=haversine(state.track.points[i-1].lat,state.track.points[i-1].lon,state.track.points[i].lat,state.track.points[i].lon);return m/1000}
+function trackElapsed(){return state.track.elapsed+(state.track.running&&state.track.startedAt?Date.now()-state.track.startedAt:0)}
+function fmtDuration(ms){const min=Math.floor(ms/60000);return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0')}
+function renderTrack(){ensureTrackToday();const km=trackDistance(),ms=trackElapsed(),hours=ms/3600000;document.getElementById('trkDist').textContent=km.toFixed(2)+' km';document.getElementById('liveKm').textContent=km.toFixed(1)+' km';document.getElementById('trkTime').textContent=fmtDuration(ms);document.getElementById('trkPace').textContent=(km>0.2&&hours>0)?fmtPace((hours*60)/km):'—';document.getElementById('trackingStatus').textContent=state.track.running?'GPS activo · caminando':'Seguimiento detenido.';document.getElementById('trackBtn').textContent=state.track.running?'Detener marcha':'Iniciar marcha';renderNavigation()}
+function fmtPace(minPerKm){const m=Math.floor(minPerKm),s=Math.round((minPerKm-m)*60);return `${m}:${String(s).padStart(2,'0')} /km`}
+function resetTrack(){if(!confirm('¿Borrar el seguimiento GPS de hoy?'))return;stopTracking();state.track={date:localDateISO(),points:[],startedAt:null,elapsed:0,running:false};persist()}
+function exportGPX(){ensureTrackToday();if(!state.track.points.length)return alert('Todavía no hay puntos GPS.');const pts=state.track.points.map(p=>`<trkpt lat="${p.lat}" lon="${p.lon}"><time>${new Date(p.t).toISOString()}</time></trkpt>`).join('');const gpx=`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Mi Camino Sanabres"><trk><name>${state.track.date}</name><trkseg>${pts}</trkseg></trk></gpx>`;const blob=new Blob([gpx],{type:'application/gpx+xml'});downloadBlob(blob,`camino-${state.track.date}.gpx`)}
+
+async function copyCoordinates(){try{const p=lastPos||await getLocation();await navigator.clipboard.writeText(`${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}`);alert('Coordenadas copiadas.')}catch{alert('No he podido obtener tu ubicación.')}}
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportBackup(){downloadBlob(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),'mi-camino-sanabres-backup.json')}
+document.getElementById('importFile').onchange=e=>{const r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);state.completed ||= [];state.entries ||= [];state.stamps ||= {};state.checks ||= {};state.people ||= [];state.track ||= {date:null,points:[],startedAt:null,elapsed:0,running:false};persist();alert('Copia importada.')}catch{alert('El archivo no es una copia válida.')}};if(e.target.files[0])r.readAsText(e.target.files[0])}
+async function shareDiary(){const stars=state.entries.filter(e=>e.star>=0).length;const text=`Mi Camino Sanabrés · Ourense → Santiago\nEtapas completadas: ${state.completed.length}/5\nDiario: ${state.entries.length} entradas\nPersonas: ${state.people.length}\nMomentos del día: ${stars}`;if(navigator.share){try{await navigator.share({title:'Mi Camino Sanabrés',text})}catch{}}else{await navigator.clipboard.writeText(text);alert('Resumen copiado.')}}
+
+
+function calcRemaining(){
+ const s=currentStage();
+ const done=trackDistance();
+ if(!s) return {done,remain:null,pct:0};
+ const remain=Math.max(0,s.km-done);
+ return {done,remain,pct:Math.min(100,(done/s.km)*100)};
+}
+function renderNavigation(){
+ const s=currentStage(), n=calcRemaining();
+ document.getElementById('navDone').textContent=n.done.toFixed(1)+' km';
+ document.getElementById('routeProgress').style.width=(n.pct||0)+'%';
+ if(!s){
+   document.getElementById('navStageName').innerHTML='<b>No hay una etapa programada para hoy.</b>';
+   document.getElementById('navRemain').textContent='—';
+   document.getElementById('navETA').textContent='—';
+   document.getElementById('navFinish').textContent='—';
+   document.getElementById('nextPoints').innerHTML='';
+   return;
+ }
+ document.getElementById('navStageName').innerHTML=`<b>${s.name}</b><div class="small">${s.km} km planificados</div>`;
+ document.getElementById('navRemain').textContent=n.remain.toFixed(1)+' km';
+ let pace=null;
+ const ms=trackElapsed();
+ if(n.done>0.8 && ms>20*60000) pace=(ms/60000)/n.done;
+ if(!pace) pace=13.5; // 4.4 km/h, only a planning default until enough GPS exists
+ const mins=Math.max(0,n.remain*pace);
+ document.getElementById('navETA').textContent=mins<60?Math.round(mins)+' min':(Math.floor(mins/60)+' h '+Math.round(mins%60)+' min');
+ const finish=new Date(Date.now()+mins*60000);
+ document.getElementById('navFinish').textContent=finish.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+ const pts=STAGE_POINTS[s.id]||[];
+ const next=pts.filter(p=>p.km>n.done+0.2).slice(0,3);
+ document.getElementById('nextPoints').innerHTML=next.length?`<div class="small"><b>Próximas referencias (aprox.)</b></div><ul class="poi-list">${next.map(p=>`<li><b>${p.name}</b><span class="small"> · a ~${Math.max(0,p.km-n.done).toFixed(1)} km según progreso GPS</span></li>`).join('')}</ul>`:'<div class="live"><strong>Final de etapa cerca.</strong></div>';
+}
+async function locateForStage(){
+ try{
+   const p=await getLocation();
+   const s=currentStage();
+   if(!s)return alert(`Tu posición: ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}`);
+   const pts=STAGE_POINTS[s.id]||[];
+   if(!pts.length)return;
+   const nearest=pts.map(x=>({...x,d:haversine(p.lat,p.lon,x.lat,x.lon)})).sort((a,b)=>a.d-b.d)[0];
+   const text=nearest.d<1500
+     ? `Referencia cercana: ${nearest.name}, a unos ${Math.round(nearest.d)} m en línea recta.`
+     : `La referencia principal más cercana cargada en la guía es ${nearest.name}, a ${(nearest.d/1000).toFixed(1)} km en línea recta. Sigue siempre las flechas y mojones del Camino.`;
+   document.getElementById('nextPoints').insertAdjacentHTML('beforeend',`<div class="${nearest.d>3000?'warning':'live'}" style="margin-top:10px"><strong>GPS:</strong> ${text}</div>`);
+ }catch(e){alert('No he podido obtener tu ubicación: '+e.message)}
+}
+async function initBattery(){
+ if(!navigator.getBattery){document.getElementById('batteryBox').innerHTML='<span>Batería: consulta el indicador del iPhone.</span>';return}
+ try{
+   const b=await navigator.getBattery();
+   const render=()=>{const pct=Math.round(b.level*100);document.getElementById('batteryBox').innerHTML=`<span>Batería ${pct}%${b.charging?' · cargando':''}</span><div class="batterybar"><div style="width:${pct}%"></div></div>`};
+   b.addEventListener('levelchange',render);b.addEventListener('chargingchange',render);render();
+ }catch{}
+}
+
+function renderAll(){renderToday();renderProgress();renderEntries();renderPeople();renderStamps();renderTrack();renderNavigation()}
+renderAll();
+initBattery();
+if(state.track.running){state.track.running=false;state.track.startedAt=null;localStorage.setItem('caminoState',JSON.stringify(state));renderTrack()}
+if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.error));
+</script>
 </body>
 </html>
