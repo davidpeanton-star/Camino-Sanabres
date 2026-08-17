@@ -126,7 +126,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:15px 0}
 <header class="hero">
   <div class="kicker">Guía + diario personal · Camino Sanabrés</div>
   <h1>Ourense → Santiago</h1>
-  <p>5 etapas · 18–22 agosto 2026 · Con mochila, albergues y el Camino tal cual.</p>
+  <p>5 etapas · 18–22 agosto 2026 · 112,2 km aprox. · Con mochila y albergues.</p>
   <div id="todayHero" class="hero-today"></div>
   <div class="progress-wrap"><div id="progress" class="progress"></div></div>
   <div class="stats">
@@ -186,7 +186,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:15px 0}
         <button class="btn" onclick="locateForStage()">Actualizar posición</button>
         <a class="btn secondary" target="_blank" href="https://www.caminodesantiago.gal/es/planifica/las-rutas/via-de-la-plata">Mapa oficial</a>
       </div>
-      <p class="small">Los kilómetros restantes se estiman restando tu distancia GPS de la longitud planificada de la etapa. No sustituye las flechas amarillas ni la señalización oficial.</p>
+      <p class="small">Los kilómetros restantes son una estimación: distancia de la etapa menos distancia registrada por tu GPS. No supone que estés exactamente sobre la línea del Camino. Para orientarte manda la señalización oficial.</p>
     </div>
     <div id="batteryBox" class="battery small"></div>
   </div>
@@ -211,60 +211,106 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:15px 0}
 </section>
 
 <section id="section-route" class="section">
+  
+  <div class="card">
+    <div class="day">Ruta revisada</div>
+    <h2 class="serif">Mejor opción para tus 5 días con noche en Oseira</h2>
+    <p><b>Ourense → Cea → Oseira → Botos → A Bandeira → Outeiro → Santiago.</b> La corrijo entera para que desaparezca la etapa de 28 km y puedas dormir mañana en Oseira.</p>
+    <div class="route-summary"><span>Ourense → Cea</span><b>22,9 km</b></div>
+    <div class="route-summary"><span>Cea → Oseira</span><b>8,5 km</b></div>
+    <div class="route-summary"><span><b>Ourense → Oseira</b></span><b>31,4 km</b></div>
+    <div class="route-summary"><span>Oseira → Botos / Estación de Lalín</span><b>24,5 km</b></div>
+    <div class="route-summary"><span>Botos → A Bandeira</span><b>22,6 km</b></div>
+    <div class="route-summary"><span>A Bandeira → Outeiro</span><b>17,0 km</b></div>
+    <div class="route-summary"><span>Outeiro → Santiago</span><b>16,7 km</b></div>
+    <div class="tip"><b>Esta es la nueva lógica:</b> Oseira sí, pero después cortando en <b>Botos / Estación de Lalín</b>. Así evitas el bloque Oseira–Silleda y ya no aparece la etapa larga de 28 km.</div>
+    <div class="actions">
+      <a class="btn secondary" target="_blank" href="https://www.caminodesantiago.gal/es/planifica/las-rutas/via-de-la-plata/etapa-cea-dozon">Xunta · Cea–Dozón</a>
+      <a class="btn secondary" target="_blank" href="https://www.gronze.com/etapa/cea/castro-dozon">Gronze · variante Oseira</a>
+    </div>
+  </div>
+
+
   <div class="card">
     <div class="day">Tu plan</div>
     <h2 class="serif">Las 5 etapas</h2>
-    <div class="route-summary"><span>18 ago · Ourense → Cea</span><b>22,9 km</b></div>
-    <div class="route-summary"><span>19 ago · Cea → Oseira → Dozón</span><b>≈18,8 km</b></div>
-    <div class="route-summary"><span>20 ago · Dozón → Silleda</span><b>28,0 km</b></div>
-    <div class="route-summary"><span>21 ago · Silleda → Outeiro</span><b>24,4 km</b></div>
+    <div class="route-summary"><span>18 ago · Ourense → Cea → Oseira</span><b>31,4 km</b></div>
+    <div class="route-summary"><span>19 ago · Oseira → Botos / Estación de Lalín</span><b>24,5 km</b></div>
+    <div class="route-summary"><span>20 ago · Botos → A Bandeira</span><b>22,6 km</b></div>
+    <div class="route-summary"><span>21 ago · A Bandeira → Outeiro</span><b>17,0 km</b></div>
     <div class="route-summary"><span>22 ago · Outeiro → Santiago</span><b>16,7 km</b></div>
   </div>
 
-  <article class="card stage" data-km="22.9" data-stage="1">
-    <div class="stage-head"><div><div class="day">Etapa 1 · martes 18</div><h2 class="serif">Ourense → Cea</h2></div><div class="km">22,9 km</div></div>
-    <div class="badges"><span class="badge">Media</span><span class="badge">≈5 h</span><span class="badge">Salida: Ponte Vella</span></div>
-    <p>La salida concentra la subida más incómoda. Empieza conservador. Tamallancos es buen punto de parada.</p>
-    <div class="timeline"><div class="stop"><b>Ourense · km 0</b><span class="small">Ponte Vella. Primer sello.</span></div><div class="stop"><b>Tamallancos · km 12,7</b><span class="small">Agua, café y segundo sello.</span></div><div class="stop"><b>Cea · km 22,9</b><span class="small">Pan de Cea y tarde tranquila.</span></div></div>
-    <div class="albergue"><strong>★ Casa das Netas · Albergue de peregrinos de Cea</strong><span class="small">Albergue público · 42 plazas · 10 € publicado · exclusivo peregrinos · sin reserva.</span></div>
-    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+de+peregrinos+de+Cea">Mapa</a><button class="btn" onclick="completeStage(1)">Marcar hecha</button></div>
+  
+  <article class="card stage" data-km="31.4" data-stage="1">
+    <div class="stage-head"><div><div class="day">Etapa 1 · martes 18</div><h2 class="serif">Ourense → Cea → Oseira</h2></div><div class="km">31,4 km</div></div>
+    <div class="badges"><span class="badge">Larga</span><span class="badge">Ourense–Cea 22,9 km</span><span class="badge">Cea–Oseira ≈ 8,5 km</span></div>
+    <p>Si vas sobrado, esta es la forma buena de dormir mañana en Oseira. Sales de Ourense, haces la etapa oficial hasta Cea y prolongas por la variante señalizada al monasterio.</p>
+    <div class="timeline">
+      <div class="stop"><b>Ourense · km 0</b><span class="small">Ponte Vella. Madruga y no te aceleres al principio.</span></div>
+      <div class="stop"><b>Tamallancos · km 12,7</b><span class="small">Parada clásica de agua o café.</span></div>
+      <div class="stop"><b>Cea · km 22,9</b><span class="small">Pan de Cea, sello y sigues por la variante de Oseira.</span></div>
+      <div class="stop"><b>Monasterio de Oseira · km 31,4</b></div>
+    </div>
+    <div class="albergue"><strong>★ Albergue del Monasterio de Oseira</strong><span class="small">42 plazas · 10 € publicado · exclusivo peregrinos · uno de los alojamientos con más carácter del tramo.</span></div>
+    <div class="tip"><b>Consejo práctico:</b> llega con margen y compra algo antes si no quieres depender de encontrar servicios abiertos al final.</div>
+    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Monasterio+de+Oseira">Mapa Oseira</a><button class="btn" onclick="completeStage(1)">Marcar hecha</button></div>
   </article>
 
-  <article class="card stage" data-km="18.8" data-stage="2">
-    <div class="stage-head"><div><div class="day">Etapa 2 · miércoles 19</div><h2 class="serif">Cea → Oseira → Dozón</h2></div><div class="km">≈18,8 km</div></div>
-    <div class="badges"><span class="badge">Variante Oseira</span><span class="badge">Rural</span><span class="badge">Muy recomendable</span></div>
-    <p>La variante de Oseira añade kilómetros frente al trazado directo, pero es el desvío que merece la pena hacer.</p>
-    <div class="timeline"><div class="stop"><b>Cea</b><span class="small">Sigue la variante señalizada a Oseira.</span></div><div class="stop"><b>Monasterio de Oseira</b><span class="small">Para, sella y entra si el horario lo permite.</span></div><div class="stop"><b>O Castro de Dozón</b></div></div>
-    <div class="albergue"><strong>★ Casa Bubela · Dozón</strong><span class="small">Alojamiento sencillo para peregrinos; conviene llevarlo resuelto porque Dozón tiene poca oferta.</span></div>
-    <div class="albergue"><strong>♥ Alternativa singular: albergue del Monasterio de Oseira</strong><span class="small">Si alguna vez quisieras redistribuir etapas, es la noche con más carácter del tramo.</span></div>
-    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Monasterio+de+Oseira">Oseira</a><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Casa+Bubela+Dozon">Casa Bubela</a><button class="btn" onclick="completeStage(2)">Marcar hecha</button></div>
+  <article class="card stage" data-km="24.5" data-stage="2">
+    <div class="stage-head"><div><div class="day">Etapa 2 · miércoles 19</div><h2 class="serif">Oseira → Botos / Estación de Lalín</h2></div><div class="km">24,5 km</div></div>
+    <div class="badges"><span class="badge">Media-alta</span><span class="badge">Corte intermedio</span><span class="badge">Evita Oseira–Silleda del tirón</span></div>
+    <p>Esta es la corrección importante del Camino. En vez de forzarte hasta Silleda, cortas en Botos / Estación de Lalín, que encaja mucho mejor.</p>
+    <div class="timeline">
+      <div class="stop"><b>Oseira · km 0</b></div>
+      <div class="stop"><b>O Castro (Dozón) · ≈ km 10,3</b><span class="small">Paso natural de la variante antes de incorporarte al tramo hacia A Laxe.</span></div>
+      <div class="stop"><b>A Laxe / Bendoiro · ≈ km 20,6</b></div>
+      <div class="stop"><b>Botos / Estación de Lalín · km 24,5</b></div>
+    </div>
+    <div class="albergue"><strong>★ A Taberna de Vento</strong><span class="small">Hostal sencillo y práctico a pie de Camino en Estación de Botos. Es la pieza que equilibra todo el recorrido.</span></div>
+    <div class="tip"><b>Esta noche compensa:</b> no es albergue clásico, pero te quita la etapa desproporcionada del día siguiente.</div>
+    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=A+Taberna+de+Vento+Botos">Alojamiento</a><button class="btn" onclick="completeStage(2)">Marcar hecha</button></div>
   </article>
 
-  <article class="card stage" data-km="28" data-stage="3">
-    <div class="stage-head"><div><div class="day">Etapa 3 · jueves 20</div><h2 class="serif">Dozón → Silleda</h2></div><div class="km">28,0 km</div></div>
-    <div class="badges"><span class="badge">La larga</span><span class="badge">≈7 h</span><span class="badge">A Laxe</span></div>
-    <p>Jornada de muchos núcleos pequeños. En A Laxe confluyen el Sanabrés/Vía de la Plata y el Camino de Invierno.</p>
-    <div class="timeline"><div class="stop"><b>A Laxe · ≈km 18,5</b><span class="small">Plan B: albergue público si el cuerpo pide terminar antes.</span></div><div class="stop"><b>Silleda · km 28</b></div></div>
-    <div class="albergue"><strong>★ Albergue Santa Olaia</strong><span class="small">Dormitorios compartidos, cocina y ambiente de peregrinos.</span></div>
-    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+Santa+Olaia+Silleda">Mapa</a><button class="btn" onclick="completeStage(3)">Marcar hecha</button></div>
+  <article class="card stage" data-km="22.6" data-stage="3">
+    <div class="stage-head"><div><div class="day">Etapa 3 · jueves 20</div><h2 class="serif">Botos → A Bandeira</h2></div><div class="km">22,6 km</div></div>
+    <div class="badges"><span class="badge">Media</span><span class="badge">A Laxe</span><span class="badge">Silleda</span></div>
+    <p>Jornada muy razonable: vuelves a pasar por el corazón del Sanabrés y duermes otra vez en albergue puro.</p>
+    <div class="timeline">
+      <div class="stop"><b>Botos / Estación de Lalín · km 0</b></div>
+      <div class="stop"><b>A Laxe / Bendoiro · ≈ km 6,0</b></div>
+      <div class="stop"><b>Silleda · ≈ km 15,2</b><span class="small">Buen punto para comer o avituallar.</span></div>
+      <div class="stop"><b>A Bandeira · km 22,6</b></div>
+    </div>
+    <div class="albergue"><strong>★ Albergue de peregrinos de A Bandeira</strong><span class="small">36 plazas · 10 € publicado · exclusivo peregrinos · muy buen corte para esta redistribución.</span></div>
+    <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+de+peregrinos+de+A+Bandeira">Mapa</a><button class="btn" onclick="completeStage(3)">Marcar hecha</button></div>
   </article>
 
-  <article class="card stage" data-km="24.4" data-stage="4">
-    <div class="stage-head"><div><div class="day">Etapa 4 · viernes 21</div><h2 class="serif">Silleda → Outeiro</h2></div><div class="km">24,4 km</div></div>
-    <div class="badges"><span class="badge">Media</span><span class="badge">A Bandeira</span><span class="badge">Ponte Ulla</span></div>
-    <p>En Ponte Ulla compra cena y desayuno antes de subir a Outeiro.</p>
-    <div class="timeline"><div class="stop"><b>A Bandeira · km 7,4</b><span class="small">Servicios.</span></div><div class="stop"><b>Ponte Ulla · ≈km 20</b><span class="small">Último punto práctico para provisiones.</span></div><div class="stop"><b>Outeiro · km 24,4</b></div></div>
-    <div class="albergue"><strong>★ Albergue de peregrinos de Outeiro</strong><span class="small">Público · 32 plazas · entorno aislado. Ideal para una noche tranquila de Camino.</span></div>
+  <article class="card stage" data-km="17.0" data-stage="4">
+    <div class="stage-head"><div><div class="day">Etapa 4 · viernes 21</div><h2 class="serif">A Bandeira → Outeiro</h2></div><div class="km">17,0 km</div></div>
+    <div class="badges"><span class="badge">Cómoda</span><span class="badge">Ponte Ulla</span><span class="badge">Perfecta antes de Santiago</span></div>
+    <p>Así sí tiene sentido Outeiro: llegas con una jornada cómoda y mantienes el ambiente de albergue peregrino antes de la entrada final.</p>
+    <div class="timeline">
+      <div class="stop"><b>A Bandeira · km 0</b></div>
+      <div class="stop"><b>Ponte Ulla · ≈ km 12,6</b><span class="small">Compra aquí cena/desayuno antes de subir a Outeiro.</span></div>
+      <div class="stop"><b>Outeiro · km 17,0</b></div>
+    </div>
+    <div class="albergue"><strong>★ Albergue de peregrinos de Outeiro</strong><span class="small">Público · 32 plazas · entorno tranquilo y aislado.</span></div>
     <div class="actions"><a class="btn secondary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Albergue+de+peregrinos+de+Outeiro+Vedra">Mapa</a><button class="btn" onclick="completeStage(4)">Marcar hecha</button></div>
   </article>
 
   <article class="card stage" data-km="16.7" data-stage="5">
     <div class="stage-head"><div><div class="day">Etapa 5 · sábado 22</div><h2 class="serif">Outeiro → Santiago</h2></div><div class="km">16,7 km</div></div>
-    <div class="badges"><span class="badge">Fácil</span><span class="badge">≈4 h</span><span class="badge">Llegada</span></div>
-    <p>No la conviertas en una carrera. Es una etapa para llegar, mirar y disfrutar el Obradoiro.</p>
-    <div class="timeline"><div class="stop"><b>Lestedo · km 3,1</b></div><div class="stop"><b>Angrois</b></div><div class="stop"><b>Praza do Obradoiro · km 16,7</b></div></div>
+    <div class="badges"><span class="badge">Fácil</span><span class="badge">Última etapa</span><span class="badge">Obradoiro</span></div>
+    <p>Etapa final corta y muy buena para entrar con calma en Santiago.</p>
+    <div class="timeline">
+      <div class="stop"><b>Outeiro · km 0</b></div>
+      <div class="stop"><b>Rubial · ≈ km 4,3</b></div>
+      <div class="stop"><b>Santiago de Compostela · km 16,7</b></div>
+    </div>
     <div class="actions"><a class="btn gold" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Praza+do+Obradoiro+Santiago+de+Compostela">Obradoiro</a><button class="btn" onclick="completeStage(5)">Marcar hecha</button></div>
   </article>
+
 </section>
 
 <section id="section-nearby" class="section">
@@ -378,39 +424,40 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:15px 0}
 
 <script>
 const STAGES=[
- {id:1,date:'2026-08-18',name:'Ourense → Cea',km:22.9,from:'Ourense',to:'Cea'},
- {id:2,date:'2026-08-19',name:'Cea → Oseira → Dozón',km:18.8,from:'Cea',to:'Dozón'},
- {id:3,date:'2026-08-20',name:'Dozón → Silleda',km:28.0,from:'Dozón',to:'Silleda'},
- {id:4,date:'2026-08-21',name:'Silleda → Outeiro',km:24.4,from:'Silleda',to:'Outeiro'},
+ {id:1,date:'2026-08-18',name:'Ourense → Cea → Oseira',km:31.4,from:'Ourense',to:'Oseira'},
+ {id:2,date:'2026-08-19',name:'Oseira → Botos / Estación de Lalín',km:24.5,from:'Oseira',to:'Botos'},
+ {id:3,date:'2026-08-20',name:'Botos → A Bandeira',km:22.6,from:'Botos',to:'A Bandeira'},
+ {id:4,date:'2026-08-21',name:'A Bandeira → Outeiro',km:17.0,from:'A Bandeira',to:'Outeiro'},
  {id:5,date:'2026-08-22',name:'Outeiro → Santiago',km:16.7,from:'Outeiro',to:'Santiago'}
 ];
 const STAGE_POINTS={
 1:[
- {name:'Salida · Ponte Vella',km:0,lat:42.3455,lon:-7.8668},
- {name:'Tamallancos',km:12.7,lat:42.4147,lon:-7.9307},
- {name:'Cea',km:22.9,lat:42.4742,lon:-7.9870}
+ {name:'Ourense',km:0},
+ {name:'Tamallancos',km:12.7},
+ {name:'Cea',km:22.9},
+ {name:'Monasterio de Oseira',km:31.4}
 ],
 2:[
- {name:'Cea',km:0,lat:42.4742,lon:-7.9870},
- {name:'Monasterio de Oseira',km:10.0,lat:42.5387,lon:-7.9504},
- {name:'O Castro de Dozón',km:18.8,lat:42.5852,lon:-8.0488}
+ {name:'Monasterio de Oseira',km:0},
+ {name:'O Castro (Dozón)',km:10.3},
+ {name:'A Laxe (Bendoiro)',km:20.6},
+ {name:'Botos / Estación de Lalín',km:24.5}
 ],
 3:[
- {name:'O Castro de Dozón',km:0,lat:42.5852,lon:-8.0488},
- {name:'A Laxe / Bendoiro',km:18.5,lat:42.6836,lon:-8.1760},
- {name:'Silleda',km:28.0,lat:42.6968,lon:-8.2466}
+ {name:'Botos / Estación de Lalín',km:0},
+ {name:'A Laxe (Bendoiro)',km:6.0},
+ {name:'Silleda',km:15.2},
+ {name:'A Bandeira',km:22.6}
 ],
 4:[
- {name:'Silleda',km:0,lat:42.6968,lon:-8.2466},
- {name:'A Bandeira',km:7.4,lat:42.7561,lon:-8.2417},
- {name:'Ponte Ulla',km:20.0,lat:42.7894,lon:-8.3946},
- {name:'Outeiro',km:24.4,lat:42.8102,lon:-8.4318}
+ {name:'A Bandeira',km:0},
+ {name:'Ponte Ulla',km:12.6},
+ {name:'Outeiro',km:17.0}
 ],
 5:[
- {name:'Outeiro',km:0,lat:42.8102,lon:-8.4318},
- {name:'Lestedo',km:3.1,lat:42.8347,lon:-8.4599},
- {name:'Angrois',km:13.3,lat:42.8639,lon:-8.5155},
- {name:'Praza do Obradoiro',km:16.7,lat:42.8806,lon:-8.5457}
+ {name:'Outeiro',km:0},
+ {name:'Rubial',km:4.3},
+ {name:'Santiago de Compostela',km:16.7}
 ]
 };
 let state=JSON.parse(localStorage.getItem('caminoState')||'{}');
@@ -544,15 +591,9 @@ function renderNavigation(){
 async function locateForStage(){
  try{
    const p=await getLocation();
-   const s=currentStage();
-   if(!s)return alert(`Tu posición: ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}`);
-   const pts=STAGE_POINTS[s.id]||[];
-   if(!pts.length)return;
-   const nearest=pts.map(x=>({...x,d:haversine(p.lat,p.lon,x.lat,x.lon)})).sort((a,b)=>a.d-b.d)[0];
-   const text=nearest.d<1500
-     ? `Referencia cercana: ${nearest.name}, a unos ${Math.round(nearest.d)} m en línea recta.`
-     : `La referencia principal más cercana cargada en la guía es ${nearest.name}, a ${(nearest.d/1000).toFixed(1)} km en línea recta. Sigue siempre las flechas y mojones del Camino.`;
-   document.getElementById('nextPoints').insertAdjacentHTML('beforeend',`<div class="${nearest.d>3000?'warning':'live'}" style="margin-top:10px"><strong>GPS:</strong> ${text}</div>`);
+   const gpsText=`${p.lat.toFixed(6)}, ${p.lon.toFixed(6)} · precisión ±${Math.round(p.accuracy||0)} m`;
+   const box=document.getElementById('nextPoints');
+   box.insertAdjacentHTML('beforeend',`<div class="live" style="margin-top:10px"><strong>Tu GPS:</strong> ${gpsText}<br><span class="small">La app ya no intenta colocarte sobre el trazado mediante coordenadas aproximadas. Para orientarte mandan los mojones, las flechas y el mapa oficial.</span></div>`);
  }catch(e){alert('No he podido obtener tu ubicación: '+e.message)}
 }
 async function initBattery(){

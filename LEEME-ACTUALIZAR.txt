@@ -1,26 +1,26 @@
-MI CAMINO SANABRÉS — V3
+MI CAMINO SANABRÉS — V5
 
-NOVEDAD PRINCIPAL
-- Pantalla de orientación de la etapa.
-- Km recorridos por GPS.
-- Km restantes estimados.
-- Tiempo restante y hora aproximada de llegada según tu ritmo real.
-- Próximas referencias importantes de la etapa.
-- Botón para comprobar tu posición respecto a referencias cargadas.
-- Acceso directo al mapa oficial de la Vía de la Plata.
-- Indicador de batería cuando el navegador lo permite.
+RUTA NUEVA
+18/08 Ourense → Cea → Oseira ................. 31,4 km
+19/08 Oseira → Botos / Estación de Lalín ..... 24,5 km
+20/08 Botos → A Bandeira ...................... 22,6 km
+21/08 A Bandeira → Outeiro .................... 17,0 km
+22/08 Outeiro → Santiago ...................... 16,7 km
+TOTAL APROX. .................................. 112,2 km
 
-IMPORTANTE
-Esta función NO sustituye la señalización oficial del Camino. La distancia restante se calcula sobre tu recorrido GPS y la longitud planificada de la etapa. Las referencias GPS son puntos de orientación, no una polilínea de navegación giro a giro.
+CAMBIOS PRINCIPALES
+- Mañana se duerme en Oseira.
+- Desaparece la etapa de 28 km.
+- El nuevo corte intermedio es Botos / Estación de Lalín.
+- Se duerme después en A Bandeira, luego Outeiro y finalmente Santiago.
+- Mantiene las funciones de diario, GPS, tiempo, gente conocida y exportación.
 
 ACTUALIZAR GITHUB
-1. Camino-Sanabres > Code > Add file > Upload files.
-2. Sube y sustituye:
-   index.html
-   manifest.webmanifest
-   service-worker.js
-   icon-180.png
-   icon-192.png
-   icon-512.png
-3. Commit changes.
-4. Espera a GitHub Pages y vuelve a abrir la app.
+Sustituye:
+index.html
+manifest.webmanifest
+service-worker.js
+icon-180.png
+icon-192.png
+icon-512.png
+y pulsa Commit changes.

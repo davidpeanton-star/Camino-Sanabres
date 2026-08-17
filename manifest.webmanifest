@@ -1,7 +1,7 @@
 {
   "name": "Mi Camino Sanabrés",
   "short_name": "Mi Camino",
-  "description": "Guía, GPS, orientación y diario personal del Camino Sanabrés de Ourense a Santiago.",
+  "description": "Guía revisada V5, GPS y diario personal del Camino Sanabrés Ourense-Santiago.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
